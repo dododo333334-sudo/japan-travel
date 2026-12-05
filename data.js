@@ -1,0 +1,506 @@
+/* 名古屋＋高山＋上高地行程資料（對應 nagoya-kamikochi-itinerary.md，請勿改數字與連結） */
+window.TRIP = {
+  title: "名古屋＋高山＋上高地",
+  subtitle: "六天五夜（10月底，Adam＋女友）",
+  compiledAt: "2026-12-05",
+  status: "已定案",
+  metaLine: "中部國際機場進出｜餐廳以 Tabelog 為主、Google 為輔",
+  dateRange: "2027/10/20（三）～10/25（一）",
+  airlineNote: "台灣虎航高雄⇄中部機場（此航線只飛週一、三、六）",
+  flights: [
+    {
+      id: "it268",
+      label: "去程 IT268 高雄→名古屋",
+      detail: "2026 夏季班表 15:00→19:15",
+      flags: ["未確認"],
+      note: "2027 年時間未確認，訂票時看官網"
+    },
+    {
+      id: "it269",
+      label: "回程 IT269 名古屋→高雄",
+      detail: "2027 夏季班表（3/29–10/30）20:05→22:30",
+      flags: [],
+      note: "週一三六"
+    }
+  ],
+  daySummary: [
+    { id: "d1", label: "D1", date: "10/20（三）", place: "抵達名古屋" },
+    { id: "d2", label: "D2", date: "10/21（四）", place: "高山" },
+    { id: "d3", label: "D3", date: "10/22（五）", place: "上高地" },
+    { id: "d4", label: "D4", date: "10/23（六）", place: "朝市＋新穗高→名古屋" },
+    { id: "d5", label: "D5", date: "10/24（日）", place: "名古屋一日" },
+    { id: "d6", label: "D6", date: "10/25（一）", place: "伴手禮→回台" }
+  ],
+  extraFlightNote: "公休全部避開；D4 週六 MIRAI TOWER 開到 21:40",
+  departureRules: {
+    title: "出發日注意（原規則，10/20 出發已符合）",
+    intro: "公休交叉後，最順的是 D1＝週三或週四出發（D2 落在週四或週五）。",
+    items: [
+      "D2 不可週二／週三（味藏天國休週二、三；こって牛休週二）",
+      "D3 不可週二、週日（つづみそば週二休、週日晚上不開）",
+      "D5 不可週三、第2／4週四（あつた蓬莱軒）"
+    ],
+    outro: "其他日子出發就改用各餐備案。"
+  },
+  tickets: [
+    {
+      title: "名古屋⇄高山 特急飛驒號",
+      detail: "來回各買，指定席 ¥6,140／人／趟",
+      use: ""
+    },
+    {
+      title: "上高地・奧飛驒 2日巴士套票（高山出發）",
+      detail: "¥10,500／人，用在 D3＋D4",
+      use: ""
+    }
+  ],
+  stays: [
+    {
+      days: "D1",
+      nights: "只住一晚",
+      name: "名鐵Inn名古屋站新幹線口",
+      rating: "Google 4.2（1,677則）",
+      address: "名古屋市中村區則武1-6-3",
+      access: "名古屋站新幹線口步行即到",
+      note: "選便宜方便的",
+      flags: [],
+      maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%82%A4%E3%83%B3%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3"
+    },
+    {
+      days: "D2–D3",
+      nights: "連住2晚",
+      name: "hotel around TAKAYAMA, Ascend Hotel Collection",
+      rating: "Google 4.5（911則）",
+      address: "高山市花岡町1-42-7",
+      access: "高山站步行可到",
+      note: "",
+      flags: ["暫定"],
+      maps: "https://www.google.com/maps/search/?api=1&query=hotel%20around%20TAKAYAMA%20Ascend%20Hotel%20Collection"
+    },
+    {
+      days: "D4–D5",
+      nights: "連住2晚",
+      name: "三井花園飯店名古屋 Premier",
+      rating: "Google 4.3（2,682則）",
+      address: "名古屋市中村區名站4-11-27",
+      access: "名古屋站步行可到",
+      note: "",
+      flags: [],
+      maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2"
+    }
+  ],
+  days: [
+    {
+      id: "d1",
+      label: "D1",
+      date: "10/20（三）",
+      title: "抵達名古屋",
+      items: [
+        {
+          type: "transport",
+          time: "19:00 左右",
+          title: "抵達中部機場 → 名鐵到名古屋站",
+          body: []
+        },
+        {
+          type: "hotel",
+          time: "住宿",
+          title: "名鐵Inn名古屋站新幹線口",
+          ratings: ["Google 4.2（1,677則）"],
+          meta: ["名古屋市中村區則武1-6-3", "名古屋站新幹線口步行即到"],
+          body: ["只住一晚，選便宜方便的"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%82%A4%E3%83%B3%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3"
+        },
+        {
+          type: "food",
+          time: "晚餐（看情況）",
+          title: "名古屋めし食堂まるはち",
+          ratings: ["Google 4.0（813則）"],
+          hours: "營業到 22:00",
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%81%E3%81%97%E9%A3%9F%E5%A0%82%E3%81%BE%E3%82%8B%E3%81%AF%E3%81%A1"
+        }
+      ]
+    },
+    {
+      id: "d2",
+      label: "D2",
+      date: "10/21（四）",
+      title: "高山：陣屋＋老街＋飛驒之里",
+      items: [
+        {
+          type: "transport",
+          time: "08:00 左右",
+          title: "特急飛驒號 → 10:30 到高山",
+          body: ["行李先寄飯店"]
+        },
+        {
+          type: "spot",
+          time: "10:45–12:00",
+          title: "高山陣屋",
+          ratings: ["Google 4.3（9,423則）"],
+          hours: "8:45–16:30",
+          meta: ["高山站步行約10分"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B"
+        },
+        {
+          type: "food",
+          time: "12:00",
+          title: "老街午餐 飛騨こって牛（飛驒牛握壽司）",
+          ratings: ["Tabelog 3.68（705則）", "Google 4.4（2,160則）"],
+          hours: "週二休",
+          maps: "https://www.google.com/maps/search/?api=1&query=%E9%A3%9B%E9%A8%A8%E3%81%93%E3%81%A3%E3%81%A6%E7%89%9B",
+          backup: {
+            title: "旬亭なか川",
+            detail: "Tabelog 3.63／Google 4.5，午餐¥3,000–4,000，週二休",
+            maps: "https://www.google.com/maps/search/?api=1&query=%E6%97%AC%E4%BA%AD%E3%81%AA%E3%81%8B%E5%B7%9D%20%E9%AB%98%E5%B1%B1",
+            mapsLabel: "備案"
+          }
+        },
+        {
+          type: "spot",
+          time: "下午",
+          title: "搭巴士到 飛驒之里",
+          ratings: ["Google 4.5（7,328則）"],
+          hours: "8:30–17:00",
+          body: ["待到約 16:00"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E9%A3%9B%E9%A8%A8%E3%81%AE%E9%87%8C"
+        },
+        {
+          type: "food",
+          time: "晚餐",
+          title: "味藏天國（飛驒牛燒肉）",
+          ratings: ["Tabelog 3.49（264則）", "Google 4.4（2,481則）"],
+          hours: "週二、三休",
+          body: ["不收訂位，17:00 前排隊"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E8%94%B5%E5%A4%A9%E5%9B%BD%20%E9%AB%98%E5%B1%B1",
+          backup: {
+            title: "丸明",
+            detail: "Tabelog 3.53（785則）／Google 4.1（4,486則），¥4,000–5,000，LO 20:30，無休",
+            maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E6%98%8E%20%E9%AB%98%E5%B1%B1",
+            mapsLabel: "丸明"
+          }
+        },
+        {
+          type: "hotel",
+          time: "住宿",
+          title: "hotel around TAKAYAMA, Ascend Hotel Collection",
+          flags: ["暫定"],
+          ratings: ["Google 4.5（911則）"],
+          meta: ["高山市花岡町1-42-7", "高山站步行可到"],
+          body: ["連住2晚，暫定"],
+          maps: "https://www.google.com/maps/search/?api=1&query=hotel%20around%20TAKAYAMA%20Ascend%20Hotel%20Collection"
+        }
+      ]
+    },
+    {
+      id: "d3",
+      label: "D3",
+      date: "10/22（五）",
+      title: "上高地一日（大正池→河童橋→明神池）",
+      items: [
+        {
+          type: "transport",
+          time: "07:00",
+          title: "高山巴士 → 平湯 → 08:30 轉乘往上高地",
+          body: []
+        },
+        {
+          type: "spot",
+          time: "上午",
+          title: "大正池下車 → 沿河走到 河童橋",
+          ratings: ["Google 4.7（5,692則）"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%AB%98%E5%9C%B0%20%E6%B2%B3%E7%AB%A5%E6%A9%8B"
+        },
+        {
+          type: "food",
+          time: "午餐",
+          title: "五千尺キッチン",
+          ratings: ["Tabelog 3.49", "Google 3.7"],
+          body: ["山賊定食 ¥1,980", "避開 12:00 整點"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E4%BA%94%E5%8D%83%E5%B0%BA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%20%E4%B8%8A%E9%AB%98%E5%9C%B0"
+        },
+        {
+          type: "spot",
+          time: "下午",
+          title: "河童橋 → 明神池 來回",
+          body: []
+        },
+        {
+          type: "transport",
+          time: "15:30 或 16:00",
+          title: "巴士回高山",
+          flags: ["未確認"],
+          body: ["不能劃位、排隊依序上車", "2026 年末班 17:30，出發前要再查 2027 年時刻表"]
+        },
+        {
+          type: "food",
+          time: "晚餐",
+          title: "中華そば専門店 つづみそば（高山拉麵）",
+          ratings: ["Tabelog 3.58（792則）", "Google 4.2（1,225則）"],
+          hours: "17:00–20:00",
+          meta: ["週二休、週日晚上不開", "高山站步行約8分"],
+          body: ["約 ¥1,000"],
+          links: [
+            { label: "Tabelog", href: "https://tabelog.com/gifu/A2104/A210401/21000790/" }
+          ],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%E5%B0%82%E9%96%80%E5%BA%97%20%E3%81%A4%E3%81%A5%E3%81%BF%E3%81%9D%E3%81%B0%20%E9%AB%98%E5%B1%B1"
+        },
+        {
+          type: "hotel",
+          time: "住宿",
+          title: "hotel around TAKAYAMA（第2晚）",
+          flags: ["暫定"]
+        }
+      ]
+    },
+    {
+      id: "d4",
+      label: "D4",
+      date: "10/23（六）",
+      title: "朝市＋新穗高纜車 → 回名古屋",
+      items: [
+        {
+          type: "note",
+          time: "早上",
+          title: "退房，行李寄高山站置物櫃",
+          body: []
+        },
+        {
+          type: "spot",
+          time: "08:00–09:30",
+          title: "宮川朝市",
+          ratings: ["Google 4.1（10,977則）"],
+          hours: "每天 8:00–12:00",
+          body: ["順便買高山伴手禮"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82"
+        },
+        {
+          type: "spot",
+          time: "接著",
+          title: "巴士（套票）→ 新穗高纜車",
+          ratings: ["Google 4.6（3,787則）"],
+          hours: "Google 標示 9:00–15:30，出發前查秋季時刻",
+          flags: ["未確認"],
+          body: ["西穗高口展望台 Google 4.5（4,034則）"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%A9%82%E9%AB%98%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4"
+        },
+        {
+          type: "food",
+          time: "午餐",
+          title: "しらかば平駅2F アルプスのパン屋さん",
+          hours: "9:00–16:30",
+          body: ["飛驒牛烤咖哩麵包 ¥500、朴葉味噌麵包 ¥420", "山上沒有評論多的正式餐廳，這餐以看景為主"],
+          links: [
+            { label: "纜車官網用餐資訊", href: "https://shinhotaka-ropeway.jp/eat/" }
+          ]
+        },
+        {
+          type: "transport",
+          time: "下午",
+          title: "巴士回高山 → 15:00 左右 特急飛驒號 → 19:00 前到名古屋",
+          body: []
+        },
+        {
+          type: "food",
+          time: "晚餐（暫定）",
+          title: "風来坊 エスカ店（手羽先元祖）",
+          flags: ["暫定"],
+          ratings: ["Tabelog 3.42（1,085則）", "Google 3.3（1,038則，低於4.0門檻）"],
+          hours: "11:00–22:00",
+          meta: ["名古屋站エスカ地下街"],
+          body: ["5支約 ¥700"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E6%9D%A5%E5%9D%8A%20%E3%82%A8%E3%82%B9%E3%82%AB%E5%BA%97",
+          backup: {
+            title: "世界の山ちゃん 名駅新幹線口店",
+            detail: "Google 3.7（369則），開到半夜"
+          }
+        },
+        {
+          type: "spot",
+          time: "夜景",
+          title: "地鐵東山線到榮（約5分）",
+          places: [
+            {
+              title: "中部電力 MIRAI TOWER",
+              ratings: ["Google 4.2（8,778則）"],
+              hours: "10:00–21:00（週六到 21:40）",
+              maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E9%83%A8%E9%9B%BB%E5%8A%9B%20MIRAI%20TOWER"
+            },
+            {
+              title: "綠洲21（水之宇宙船）",
+              ratings: ["Google 4.1（13,113則）"],
+              hours: "到 23:00",
+              maps: "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921%20%E5%90%8D%E5%8F%A4%E5%B1%8B"
+            }
+          ]
+        },
+        {
+          type: "hotel",
+          time: "住宿",
+          title: "三井花園飯店名古屋 Premier（連住2晚）",
+          ratings: ["Google 4.3（2,682則）"],
+          meta: ["名古屋市中村區名站4-11-27", "名古屋站步行可到"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2"
+        }
+      ]
+    },
+    {
+      id: "d5",
+      label: "D5",
+      date: "10/24（日）",
+      title: "名古屋一日（由北往南）",
+      items: [
+        {
+          type: "spot",
+          time: "09:00",
+          title: "名古屋城",
+          ratings: ["Google 4.2（46,563則）"],
+          hours: "9:00–16:30",
+          body: ["開門就到"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E"
+        },
+        {
+          type: "food",
+          time: "12:00",
+          title: "午餐 矢場とん 矢場町本店（味噌豬排）",
+          ratings: ["Tabelog 3.48（2,444則）", "Google 4.1（6,613則）"],
+          hours: "11:00–21:00",
+          body: ["約 ¥2,000", "週末排很久，可付 ¥1,000／人優先預約"],
+          links: [
+            { label: "Tabelog", href: "https://tabelog.com/aichi/A2301/A230103/23000134/" }
+          ],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93%20%E7%9F%A2%E5%A0%B4%E7%94%BA%E6%9C%AC%E5%BA%97"
+        },
+        {
+          type: "spot",
+          time: "13:30",
+          title: "大須觀音 → 大須商店街",
+          places: [
+            {
+              title: "大須觀音",
+              ratings: ["Google 4.2（12,485則）"],
+              hours: "6:00–19:00",
+              maps: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%A0%88%E8%A6%B3%E9%9F%B3"
+            },
+            {
+              title: "大須商店街",
+              ratings: ["Google 4.2（10,755則）"],
+              maps: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%A0%88%E5%95%86%E5%BA%97%E8%A1%97"
+            }
+          ]
+        },
+        {
+          type: "spot",
+          time: "接著",
+          title: "地鐵名城線約10分 → 熱田神宮",
+          ratings: ["Google 4.5（24,253則）"],
+          hours: "境內24小時",
+          body: ["約 15:00 逛完（寶物館可能來不及）"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E7%94%B0%E7%A5%9E%E5%AE%AE"
+        },
+        {
+          type: "food",
+          time: "16:00 前排隊",
+          title: "晚餐 あつた蓬莱軒 本店（鰻魚飯三吃）",
+          ratings: ["Tabelog 3.72（4,456則，鰻魚百名店）", "Google 4.5（8,003則）"],
+          hours: "不收訂位，16:30 開",
+          meta: ["週三＋第2、4週四休"],
+          body: ["ひつまぶし ¥4,950"],
+          links: [
+            { label: "Tabelog", href: "https://tabelog.com/aichi/A2301/A230112/23000063/" }
+          ],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%A4%E3%81%9F%E8%93%AC%E8%8E%B1%E8%BB%92%20%E6%9C%AC%E5%BA%97"
+        },
+        {
+          type: "shop",
+          time: "晚上",
+          title: "自由購物（衣服、藥妝）",
+          body: []
+        },
+        {
+          type: "hotel",
+          time: "住宿",
+          title: "三井花園飯店名古屋 Premier（第2晚）",
+          body: []
+        }
+      ]
+    },
+    {
+      id: "d6",
+      label: "D6",
+      date: "10/25（一）",
+      title: "名古屋站買伴手禮 → 回台",
+      items: [
+        {
+          type: "note",
+          time: "早上",
+          title: "退房，行李寄名古屋站",
+          body: []
+        },
+        {
+          type: "shop",
+          time: "上午",
+          title: "伴手禮",
+          places: [
+            {
+              title: "PLUSTA 名古屋中央",
+              hours: "6:15–22:00",
+              maps: "https://www.google.com/maps/search/?api=1&query=PLUSTA%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%B8%AD%E5%A4%AE"
+            },
+            {
+              title: "JR 高島屋 B1",
+              hours: "10:00–20:00",
+              maps: "https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%82%A7%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4"
+            }
+          ]
+        },
+        {
+          type: "note",
+          time: "下午",
+          title: "不排行程，在名古屋站慢慢逛、補買伴手禮",
+          body: ["行李可寄放車站置物櫃"]
+        },
+        {
+          type: "transport",
+          time: "17:00 左右",
+          title: "名鐵 → 中部機場 → IT269 起飛",
+          body: ["名古屋站到機場約 30–40 分", "IT269 20:05 起飛 → 22:30 到高雄"]
+        }
+      ]
+    }
+  ],
+  souvenirs: {
+    takayama: {
+      title: "高山（D4 宮川朝市／老街）",
+      columns: ["品項", "價格", "保存", "哪裡買"],
+      rows: [
+        ["さるぼぼ", "¥800–7,200（依大小）", "民藝品無期限", "朝市、飛騨物產館"],
+        ["赤かぶら漬（飛騨山味屋）", "¥626", "常溫約120天（浅漬需冷藏30天，不建議）", "朝市、物產館"],
+        ["豆板（打保屋）", "6片¥350～18片¥1,200", "120天", "飛騨物產館等"],
+        ["朴葉味噌", "看現場", "看包裝", "朝市"]
+      ],
+      notes: ["飛驒牛時雨煮等肉製品不能帶回台灣。"]
+    },
+    nagoya: {
+      title: "名古屋（D6 名古屋站）",
+      columns: ["品項", "價格", "保存"],
+      rows: [
+        ["ゆかり（坂角蝦仙貝）黃金罐10片", "¥918", "常溫60天"],
+        ["青柳ういろう ひとくち 5個", "¥518", "20天"],
+        ["赤福餅 8個", "¥900", "3天（D6買）"],
+        ["ぴよりん", "—", "當天吃"],
+        ["小倉トーストラングドシャ 10片", "¥1,240", "看包裝"]
+      ],
+      notes: [],
+      source: {
+        label: "來源",
+        href: "https://ajunfun.tw/nagoya-souvenirs-station-ranking/"
+      }
+    }
+  },
+  checklist: [
+    "虎航 IT268 去程 2027 年起飛時間（訂票時看官網）",
+    "2027 年上高地巴士時刻表、新穗高纜車秋季營業時間",
+    "hotel around TAKAYAMA 仍為暫定"
+  ]
+};
