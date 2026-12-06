@@ -15,6 +15,9 @@
     food: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2v8.5a2.5 2.5 0 0 1-2 2.45V22h2V13h2v9h2V3a1 1 0 0 0-1-1H8zm10 2c-1.7 2.3-2 4.4-2 7v11h2V11h2V4h-2z"/></svg>',
     hotel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 11V9a5 5 0 0 1 10 0v2h6v9h-2v-3H4v3H2V8h2v3zm2-2a3 3 0 0 1 6 0v2H6V9z"/></svg>',
     transport: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8 2 4 3 4 7.5V16a2 2 0 0 0 2 2l-1 1v1h2.5L9 18h6l1.5 2H19v-1l-1-1a2 2 0 0 0 2-2V7.5C20 3 16 2 12 2zM7.5 15A1.5 1.5 0 1 1 9 13.5 1.5 1.5 0 0 1 7.5 15zm9 0A1.5 1.5 0 1 1 18 13.5 1.5 1.5 0 0 1 16.5 15zM6 10V7h12v3z"/></svg>',
+    bus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v11H3V5a2 2 0 0 1 2-2zm1 3h12v6H6V6zM6 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+    metro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c4.4 0 8 1.2 8 6v8a3 3 0 0 1-3 3l1.2 1.5V22h-2.6L14 19h-4l-1.6 3H6v-1.5L7.2 19A3 3 0 0 1 4 16V8c0-4.8 3.6-6 8-6zM7.5 16.5A1.5 1.5 0 1 0 7.5 13a1.5 1.5 0 0 0 0 3.5zm9 0A1.5 1.5 0 1 0 16.5 13a1.5 1.5 0 0 0 0 3.5zM6 8h12v5H6V8z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 6.4 10.8 11l4.6 4.6L14 17l-6-6 6-6z"/></svg>',
     shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h2l1 14H4L5 7h2zm2 0h6V6a3 3 0 0 0-6 0v1z"/></svg>',
     note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>',
@@ -128,6 +131,72 @@
           ${backupHtml(item.backup)}
         </div>
       </article>`;
+  };
+
+  const transitKind = (t) => {
+    const s = `${t.mode || ""}${t.line || ""}`;
+    if (/巴士|公車/.test(s)) return "bus";
+    if (/地鐵|地下鐵/.test(s)) return "metro";
+    return "train";
+  };
+  const transitIcon = (kind) => icons[kind] || icons.transport;
+  const pending = (v) => {
+    const s = (v == null ? "" : String(v)).trim();
+    return s ? esc(s) : `<span class="pending">待補</span>`;
+  };
+  const routeText = (t) => [t.mode, t.line].map((x) => (x || "").trim()).filter(Boolean).join("／");
+  const transitBtnHtml = (t, i) => {
+    const kind = transitKind(t);
+    const title = `${t.from} → ${t.to}`;
+    return `
+      <div class="t-transit" data-kind="${esc(kind)}" style="--i:${i}">
+        <div class="t-clock" aria-hidden="true"></div>
+        <div class="t-rail"><span class="t-dot">${transitIcon(kind)}</span></div>
+        <div class="t-transit-main">
+          <button type="button" class="transit-btn" data-kind="${esc(kind)}" data-transit="${esc(t.id)}" aria-label="搭車方式：${esc(title)}">
+            <span class="tb-ico" aria-hidden="true">${transitIcon(kind)}</span>
+            <span class="tb-label">${esc(title)}</span>
+          </button>
+        </div>
+      </div>`;
+  };
+  const timelineHtml = (day, segs) => {
+    const out = [];
+    let i = 0;
+    const pushSegs = (arr) => (arr || []).forEach((t) => { out.push(transitBtnHtml(t, i++)); });
+    pushSegs(segs["-1"]);
+    day.items.forEach((item, idx) => {
+      out.push(itemHtml(item, i++));
+      pushSegs(segs[String(idx)]);
+    });
+    return out.join("");
+  };
+  const fieldHtml = (label, inner) => `<section class="t-field"><h3>${esc(label)}</h3>${inner}</section>`;
+  const transitPageHtml = (t) => {
+    const title = `${t.from} → ${t.to}`;
+    const route = routeText(t);
+    const steps = (t.steps || []).map((s) => String(s).trim()).filter(Boolean);
+    const stepsInner = steps.length
+      ? `<ol>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`
+      : `<p class="pending">待補</p>`;
+    return `
+      <header class="transit-head">
+        <button type="button" class="transit-back" data-transit-close>
+          ${icons.back}<span>返回</span>
+        </button>
+        <div>
+          <p class="transit-kicker">搭車方式</p>
+          <h2 id="transit-heading">${esc(title)}</h2>
+        </div>
+      </header>
+      <div class="transit-body">
+        ${fieldHtml("交通工具／路線", `<p>${route ? esc(route) : '<span class="pending">待補</span>'}</p>`)}
+        ${fieldHtml("上車站", `<p>${pending(t.board)}</p>`)}
+        ${fieldHtml("下車站", `<p>${pending(t.alight)}</p>`)}
+        ${fieldHtml("出口", `<p>${pending(t.exit)}</p>`)}
+        ${fieldHtml("步驟", stepsInner)}
+        ${fieldHtml("備註", `<p>${pending(t.note)}</p>`)}
+      </div>`;
   };
 
   /* ---------- state (localStorage) ---------- */
@@ -301,7 +370,17 @@
       </div>`;
   };
 
+  const transitIndex = (trip) => {
+    const byDay = {};
+    (trip.transit || []).forEach((seg) => {
+      const bucket = (byDay[seg.day] ||= {});
+      const key = String(seg.after);
+      (bucket[key] ||= []).push(seg);
+    });
+    return byDay;
+  };
   const renderDays = (root, trip) => {
+    const byDay = transitIndex(trip);
     root.innerHTML = `
       ${trip.days.map((day, i) => `
         <div class="day-block" id="day-${esc(day.id)}" ${i === 0 ? "" : "hidden"}>
@@ -309,7 +388,7 @@
             <h2>${esc(day.label)} ${esc(day.date)}</h2>
             <p>${esc(day.title)}</p>
           </div>
-          <div class="timeline">${day.items.map(itemHtml).join("")}</div>
+          <div class="timeline">${timelineHtml(day, byDay[day.id] || {})}</div>
         </div>`).join("")}`;
   };
 
@@ -419,6 +498,71 @@
     if (history.replaceState) history.replaceState(null, "", `#${next}`);
   };
 
+  /* ---------- transit overlay ---------- */
+  const overlay = document.createElement("div");
+  overlay.id = "transit-overlay";
+  overlay.className = "transit-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML = `<div class="transit-backdrop" data-transit-close></div><div class="transit-sheet" role="dialog" aria-modal="true" aria-labelledby="transit-heading"></div>`;
+  document.body.appendChild(overlay);
+  const sheet = overlay.querySelector(".transit-sheet");
+  let transitOpen = null;
+  let transitFocus = null;
+
+  const findTransit = (id) => (window.TRIP.transit || []).find((x) => x.id === id);
+
+  const hideTransit = () => {
+    if (!transitOpen) return;
+    overlay.hidden = true;
+    document.body.classList.remove("transit-open");
+    transitOpen = null;
+    const backTo = transitFocus;
+    transitFocus = null;
+    if (backTo && typeof backTo.focus === "function") {
+      try { backTo.focus({ preventScroll: true }); } catch { /* ignore */ }
+    }
+  };
+
+  const showTransit = (id) => {
+    const seg = findTransit(id);
+    if (!seg) return false;
+    showDay(seg.day, { bump: false });
+    sheet.innerHTML = transitPageHtml(seg);
+    overlay.hidden = false;
+    document.body.classList.add("transit-open");
+    transitOpen = id;
+    if (!reduced()) {
+      sheet.style.animation = "none";
+      void sheet.offsetWidth;
+      sheet.style.animation = "";
+    }
+    const back = overlay.querySelector(".transit-back");
+    if (back) back.focus({ preventScroll: true });
+    return true;
+  };
+
+  const openTransit = (id) => {
+    if (!findTransit(id)) return;
+    if (!transitFocus) transitFocus = document.activeElement;
+    if (location.hash === `#transit/${id}`) { showTransit(id); return; }
+    history.pushState({ transit: true, id }, "", `#transit/${id}`);
+    showTransit(id);
+  };
+
+  const requestCloseTransit = () => {
+    if (!(location.hash || "").startsWith("#transit/")) {
+      hideTransit();
+      return;
+    }
+    if (history.state && history.state.transit) {
+      history.back();
+      return;
+    }
+    const seg = findTransit((location.hash || "").slice(9));
+    history.replaceState(null, "", seg ? `#${seg.day}` : "#itinerary");
+    hideTransit();
+  };
+
   /* ---------- reveal on scroll ---------- */
   const initReveal = () => {
     $$(".section-head, .cover > *, .day-head").forEach((el) => { if (!el.closest(".day-block")) el.classList.add("reveal"); });
@@ -452,6 +596,10 @@
     $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); scrollToSection("flights"); });
 
     document.addEventListener("click", (ev) => {
+      const closeBtn = ev.target.closest("[data-transit-close]");
+      if (closeBtn) { requestCloseTransit(); return; }
+      const tr = ev.target.closest("[data-transit]");
+      if (tr) { openTransit(tr.dataset.transit); ev.preventDefault(); return; }
       const go = ev.target.closest("[data-go]");
       if (go) { goDay(go.dataset.go, { force: true }); return; }
       const cd = ev.target.closest("#countdown");
@@ -476,15 +624,31 @@
 
     const applyHash = () => {
       const raw = (location.hash || "").slice(1);
+      if (raw.startsWith("transit/")) {
+        const id = raw.slice("transit/".length);
+        if (!showTransit(id)) {
+          hideTransit();
+          if (/^d[1-6]$/.test(id)) goDay(id, { force: true, bump: false, instant: true });
+        }
+        return;
+      }
+      if (transitOpen) hideTransit();
       if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, instant: true });
       else if (SECS.includes(raw) && raw !== "flights") scrollToSection(raw, true);
       else spy();
     };
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && transitOpen) {
+        ev.preventDefault();
+        requestCloseTransit();
+      }
+    });
     movePill();
     const settle = () => { movePill(); applyHash(); };
     requestAnimationFrame(settle);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
     window.addEventListener("hashchange", applyHash);
+    window.addEventListener("popstate", applyHash);
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -229,11 +229,11 @@ a:hover { color: var(--ink); }
 
 /* —— Timeline (clock | rail | card) —— */
 .timeline { display: flex; flex-direction: column; }
-.t-item {
+.t-item, .t-transit {
   display: grid; grid-template-columns: 50px 30px minmax(0, 1fr); column-gap: 8px;
   padding-bottom: 14px;
 }
-.t-item:last-child { padding-bottom: 0; }
+.timeline > :last-child { padding-bottom: 0; }
 .t-clock {
   text-align: right; padding-top: 12px; line-height: 30px;
   font-size: 15px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
@@ -244,9 +244,9 @@ a:hover { color: var(--ink); }
   content: ""; position: absolute; left: 50%; top: 0; bottom: -14px; width: 3px; margin-left: -1.5px;
   background: var(--ink); opacity: 0.25; border-radius: 2px;
 }
-.t-item:first-child .t-rail::before { top: 27px; }
-.t-item:last-child .t-rail::before { bottom: auto; height: 27px; }
-.t-item:only-child .t-rail::before { display: none; }
+.timeline > :first-child .t-rail::before { top: 27px; }
+.timeline > :last-child .t-rail::before { bottom: auto; height: 27px; }
+.timeline > :only-child .t-rail::before { display: none; }
 .t-dot {
   position: absolute; left: 0; top: 12px; z-index: 1;
   width: 30px; height: 30px; border-radius: 50%;
@@ -371,7 +371,145 @@ a:hover { color: var(--ink); }
 
 @media (max-width: 380px) {
   .nav-track button { padding: 0 10px; }
-  .t-item { grid-template-columns: 44px 28px minmax(0, 1fr); column-gap: 6px; }
+  .t-item, .t-transit { grid-template-columns: 44px 28px minmax(0, 1fr); column-gap: 6px; }
+}
+
+
+/* —— Transit buttons + detail layer —— */
+.t-transit { align-items: start; }
+.t-transit .t-clock { visibility: hidden; }
+.t-transit .t-dot {
+  width: 26px; height: 26px; top: 14px; left: 2px;
+  background: var(--paper);
+}
+.t-transit .t-dot svg { width: 13px; height: 13px; }
+.t-transit[data-kind="bus"] .t-dot { background: var(--yellow); }
+.t-transit[data-kind="metro"] .t-dot { background: var(--green); }
+.t-transit[data-kind="train"] .t-dot { background: var(--blue); }
+.t-transit-main { min-width: 0; padding-top: 10px; }
+.day-block:not([hidden]) .transit-btn { animation: dayIn 0.5s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+
+.transit-btn {
+  appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 14px 6px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.04em;
+  text-align: left;
+  line-height: 1.3;
+  transition: transform 0.35s var(--spring), background-color 0.2s var(--ease);
+}
+.transit-btn[data-kind="bus"] { background: var(--yellow); }
+.transit-btn[data-kind="metro"] { background: var(--green); }
+.transit-btn[data-kind="train"] { background: var(--blue); }
+.transit-btn .tb-ico {
+  flex: 0 0 26px; width: 26px; height: 26px;
+  border: 2px solid var(--ink); border-radius: 50%;
+  background: var(--paper);
+  display: grid; place-items: center;
+}
+.transit-btn .tb-ico svg { width: 14px; height: 14px; }
+.transit-btn .tb-label { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.transit-btn:hover { transform: translateY(-1px); }
+.transit-btn:active { transform: scale(0.92); }
+.transit-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+body.transit-open { overflow: hidden; }
+
+.transit-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: stretch; justify-content: center;
+}
+.transit-overlay[hidden] { display: none !important; }
+.transit-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(62, 58, 57, 0.4);
+  animation: fadeIn 0.28s var(--ease);
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.transit-sheet {
+  position: relative;
+  z-index: 1;
+  display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+  background: var(--bg);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: sheetIn 0.5s var(--spring);
+}
+@keyframes sheetIn {
+  0% { opacity: 0; transform: translateY(48px) scale(0.94); }
+  100% { opacity: 1; transform: none; }
+}
+
+.transit-head {
+  position: sticky; top: 0; z-index: 2;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px;
+  align-items: center;
+  padding: 10px 16px 12px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--bg);
+  border-bottom: 3px solid var(--ink);
+}
+.transit-back {
+  appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 0 12px 0 8px;
+  border: 2.5px solid var(--ink); border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font: inherit; letter-spacing: 0.08em; font-size: 15px;
+  transition: transform 0.35s var(--spring);
+}
+.transit-back svg { width: 18px; height: 18px; }
+.transit-back:active { transform: scale(0.92); }
+.transit-kicker { margin: 0; font-size: 12px; letter-spacing: 0.16em; color: var(--soft); }
+.transit-head h2 {
+  margin: 2px 0 0;
+  font-size: 20px; font-weight: 400; letter-spacing: 0.06em;
+  line-height: 1.3; overflow-wrap: anywhere;
+}
+
+.transit-body {
+  padding: 16px 16px 40px;
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+.t-field {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 14px 16px 12px;
+}
+.t-field h3 {
+  margin: 0 0 8px;
+  font-size: 13px; font-weight: 400;
+  letter-spacing: 0.14em; color: var(--soft);
+}
+.t-field p, .t-field li {
+  margin: 0;
+  font-size: 16px; letter-spacing: 0.04em; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.t-field .pending { color: #A59C95; letter-spacing: 0.12em; }
+.t-field ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+
+@media (min-width: 640px) {
+  .transit-overlay { align-items: center; padding: 28px 20px; }
+  .transit-sheet {
+    width: min(520px, 100%);
+    height: auto;
+    max-height: min(90vh, 860px);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+  }
+  .transit-head { border-radius: 25px 25px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,20 @@
 /*
  * 時間軸：days[].items[].at = "HH:MM"（24 小時制）。留空 "" 會在時間軸顯示「--:--」，之後補上即可。
  * ratings 欄位保留在資料裡但頁面不顯示（Adam 要求刪掉評分）。
+ *
+ * 搭車 transit[] 每段欄位：
+ *   id        唯一識別，hash 為 #transit/<id>
+ *   day       所屬日（d1–d6）
+ *   after     插在該日 items[after] 之後；-1 表示該日第一張卡片之前
+ *   from, to  按鈕標題「from → to」
+ *   mode      交通工具（名鐵／特急／巴士／地鐵…），空字串顯示「待補」
+ *   line      路線名（東山線、名城線、飛驒號…），可空
+ *   board     上車站，可空
+ *   alight    下車站，可空
+ *   exit      出口，可空
+ *   steps     步驟字串陣列，空陣列顯示「待補」
+ *   note      備註，可空
+ * 之後只要把空欄位填上，頁面就會顯示，不必改 HTML。
  */
 window.TRIP = {
   title: "名古屋＋高山＋上高地",
@@ -537,6 +551,232 @@ window.TRIP = {
       }
     }
   },
+  transit: [
+    {
+      id: "d1-centrair-nagoya",
+      day: "d1",
+      after: 0,
+      from: "中部機場",
+      to: "名古屋站",
+      mode: "名鐵",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d2-nagoya-takayama",
+      day: "d2",
+      after: -1,
+      from: "名古屋",
+      to: "高山",
+      mode: "特急",
+      line: "飛驒號",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d2-oldtown-hidanosato",
+      day: "d2",
+      after: 2,
+      from: "高山老街",
+      to: "飛驒之里",
+      mode: "巴士",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d2-hidanosato-ajikura",
+      day: "d2",
+      after: 3,
+      from: "飛驒之里",
+      to: "味藏天國",
+      mode: "巴士",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d3-takayama-kamikochi",
+      day: "d3",
+      after: -1,
+      from: "高山",
+      to: "上高地",
+      mode: "巴士",
+      line: "高山巴士（經平湯轉乘）",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d3-kamikochi-takayama",
+      day: "d3",
+      after: 3,
+      from: "上高地",
+      to: "高山",
+      mode: "巴士",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d4-asahichi-shinhotaka",
+      day: "d4",
+      after: 1,
+      from: "宮川朝市",
+      to: "新穗高纜車",
+      mode: "巴士",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d4-shinhotaka-takayama",
+      day: "d4",
+      after: 3,
+      from: "新穗高",
+      to: "高山",
+      mode: "巴士",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d4-takayama-nagoya",
+      day: "d4",
+      after: 4,
+      from: "高山",
+      to: "名古屋",
+      mode: "特急",
+      line: "飛驒號",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d4-nagoya-sakae",
+      day: "d4",
+      after: 5,
+      from: "名古屋站",
+      to: "榮 MIRAI TOWER",
+      mode: "地鐵",
+      line: "東山線",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d4-oasis-hotel",
+      day: "d4",
+      after: 6,
+      from: "綠洲21",
+      to: "飯店",
+      mode: "地鐵",
+      line: "東山線",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d5-hotel-castle",
+      day: "d5",
+      after: -1,
+      from: "飯店",
+      to: "名古屋城",
+      mode: "",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d5-castle-yabaton",
+      day: "d5",
+      after: 0,
+      from: "名古屋城",
+      to: "矢場とん",
+      mode: "",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d5-osu-atsuta",
+      day: "d5",
+      after: 2,
+      from: "大須",
+      to: "熱田神宮",
+      mode: "地鐵",
+      line: "名城線",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d5-atsuta-hotel",
+      day: "d5",
+      after: 4,
+      from: "熱田",
+      to: "飯店",
+      mode: "地鐵",
+      line: "名城線",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    },
+    {
+      id: "d6-nagoya-centrair",
+      day: "d6",
+      after: 2,
+      from: "名古屋站",
+      to: "中部機場",
+      mode: "名鐵",
+      line: "",
+      board: "",
+      alight: "",
+      exit: "",
+      steps: [],
+      note: ""
+    }
+  ],
   packing: [
     {
       group: "證件與錢",
