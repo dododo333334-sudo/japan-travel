@@ -18,8 +18,6 @@
     shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h2l1 14H4L5 7h2zm2 0h6V6a3 3 0 0 0-6 0v1z"/></svg>',
     note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
-    done: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4.5 4.5L19 7"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>',
     plane: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9L2 14v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
     ticket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 10V6H2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4h20v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-6 5H8v-2h8v2zm0-4H8V9h8v2z"/></svg>',
@@ -283,10 +281,7 @@
             <div class="stay-name">${esc(s.name)}</div>
             ${flagsHtml(s.flags)}
             <ul class="meta-list"><li>${esc(s.address)}</li><li>${esc(s.access)}</li></ul>
-            <div class="actions">
-              ${mapsBtn(s.maps)}
-              <button type="button" class="btn btn-copy" data-copy="${esc(s.address)}">${icons.copy}<span class="lbl">複製地址</span></button>
-            </div>
+            <div class="actions">${mapsBtn(s.maps)}</div>
           </article>`).join("")}
       </div>`;
     renderCountdown();
@@ -296,9 +291,9 @@
   const renderOverview = (root, trip) => {
     root.innerHTML = `
       <div class="section-head"><span class="ico yellow" aria-hidden="true">${icons.map}</span><h2>行程總覽</h2></div>
-      <div class="ov-grid" data-stagger>
-        ${trip.daySummary.map((d) => `
-          <button class="ov-card" type="button" data-go="${esc(d.id)}">
+      <div class="ov-grid" data-stagger role="tablist" aria-label="每日行程">
+        ${trip.daySummary.map((d, i) => `
+          <button class="ov-card" type="button" role="tab" data-go="${esc(d.id)}" aria-controls="day-${esc(d.id)}" aria-selected="${i === 0 ? "true" : "false"}">
             <span class="ov-day">${esc(d.label)}</span>
             <span class="ov-date">${esc(d.date)}</span>
             <span class="ov-place">${esc(d.place)}</span>
@@ -308,12 +303,6 @@
 
   const renderDays = (root, trip) => {
     root.innerHTML = `
-      <div class="day-subnav">
-        <div class="day-scroll" role="tablist" aria-label="每日行程">
-          ${trip.days.map((day, i) => `
-            <button class="day-chip" type="button" data-day="${esc(day.id)}" role="tab" aria-selected="${i === 0}">${esc(day.label)}</button>`).join("")}
-        </div>
-      </div>
       ${trip.days.map((day, i) => `
         <div class="day-block" id="day-${esc(day.id)}" ${i === 0 ? "" : "hidden"}>
           <div class="day-head">
@@ -407,13 +396,13 @@
     const blocks = $$(".day-block");
     const next = blocks.some((b) => b.id === `day-${id}`) ? id : "d1";
     blocks.forEach((b) => { b.hidden = b.id !== `day-${next}`; });
-    const scroller = $(".day-scroll");
-    $$(".day-chip").forEach((c) => {
-      const on = c.dataset.day === next;
+    $$(".ov-card").forEach((c) => {
+      const on = c.dataset.go === next;
       c.setAttribute("aria-selected", String(on));
-      if (on) {
-        if (bump && !reduced()) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
-        scroller.scrollTo({ left: c.offsetLeft - (scroller.clientWidth - c.offsetWidth) / 2, behavior: behavior() });
+      if (on && bump && !reduced()) {
+        c.classList.remove("bump");
+        void c.offsetWidth;
+        c.classList.add("bump");
       }
     });
     return next;
@@ -445,19 +434,6 @@
     els.forEach((e) => io.observe(e));
   };
 
-  /* ---------- copy ---------- */
-  const copyText = async (text) => {
-    try { await navigator.clipboard.writeText(text); return true; } catch { /* fallback */ }
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      return ok;
-    } catch { return false; }
-  };
-
   const boot = () => {
     const trip = window.TRIP;
     if (!trip) return;
@@ -476,24 +452,11 @@
     $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); scrollToSection("flights"); });
 
     document.addEventListener("click", (ev) => {
-      const chip = ev.target.closest(".day-chip");
-      if (chip) { goDay(chip.dataset.day); return; }
       const go = ev.target.closest("[data-go]");
       if (go) { goDay(go.dataset.go, { force: true }); return; }
       const cd = ev.target.closest("#countdown");
       if (cd && !reduced()) {
         $$(".dg", cd).forEach((d) => { d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; });
-        return;
-      }
-      const cp = ev.target.closest("[data-copy]");
-      if (cp) {
-        copyText(cp.dataset.copy).then((ok) => {
-          const lbl = $(".lbl", cp);
-          cp.classList.add(ok ? "done" : "fail");
-          lbl.textContent = ok ? "已複製" : "請長按複製";
-          clearTimeout(cp._t);
-          cp._t = setTimeout(() => { cp.classList.remove("done", "fail"); lbl.textContent = "複製地址"; }, 1600);
-        });
       }
     });
 
