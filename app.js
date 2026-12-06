@@ -601,7 +601,7 @@
       const tr = ev.target.closest("[data-transit]");
       if (tr) { openTransit(tr.dataset.transit); ev.preventDefault(); return; }
       const go = ev.target.closest("[data-go]");
-      if (go) { goDay(go.dataset.go, { force: true }); return; }
+      if (go) { { const n = showDay(go.dataset.go); if (history.replaceState) history.replaceState(null, "", `#${n}`); } return; }
       const cd = ev.target.closest("#countdown");
       if (cd && !reduced()) {
         $$(".dg", cd).forEach((d) => { d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; });
