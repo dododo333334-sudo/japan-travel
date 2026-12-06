@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">跳到內容</a>
@@ -24,26 +24,35 @@
         <circle cx="18" cy="16" r="3.2" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.6"/>
       </svg>
     </a>
-    <nav class="main-nav" aria-label="主要分頁">
-      <div class="nav-track" role="tablist">
-        <span class="nav-ink" aria-hidden="true"></span>
-        <button type="button" role="tab" data-panel="flights" aria-selected="true" aria-controls="panel-flights">航班</button>
-        <button type="button" role="tab" data-panel="itinerary" aria-selected="false" aria-controls="panel-itinerary">行程</button>
-        <button type="button" role="tab" data-panel="prep" aria-selected="false" aria-controls="panel-prep">準備</button>
+    <nav class="main-nav" aria-label="主要區段">
+      <div class="nav-track" data-active="flights">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <button type="button" data-sec="flights" aria-current="true">航班</button>
+        <button type="button" data-sec="itinerary" aria-current="false">行程</button>
+        <button type="button" data-sec="prep" aria-current="false">準備</button>
       </div>
     </nav>
   </header>
 
-  <main id="main" class="main">
-    <section class="panel" id="panel-flights" role="tabpanel"></section>
-    <section class="panel" id="panel-itinerary" role="tabpanel" hidden></section>
-    <section class="panel" id="panel-prep" role="tabpanel" hidden></section>
+  <main id="main">
+    <section class="sec sec-flights" id="flights">
+      <div class="wrap" id="flights-root"></div>
+    </section>
+
+    <section class="sec sec-itinerary" id="itinerary">
+      <div class="overview-band">
+        <div class="wrap" id="overview-root"></div>
+      </div>
+      <div class="wrap days-wrap" id="days-root"></div>
+    </section>
+
+    <section class="sec sec-prep" id="prep">
+      <div class="wrap" id="prep-root"></div>
+    </section>
   </main>
 
-  <p class="footer">內容依 2026-12-05 定案行程整理，未改動時間、價格、評分與連結。</p>
-
   <noscript>請開啟 JavaScript 以瀏覽行程手冊。</noscript>
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
