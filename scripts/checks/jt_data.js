@@ -19,6 +19,9 @@ const seen = new Set();
   const day = T.days.find(d => d.id === t.day);
   if (!day) err(`transit ${t.id}: unknown day ${t.day}`);
   else if (!Number.isInteger(t.after) || t.after < -1 || t.after >= day.items.length) err(`transit ${t.id}: after=${t.after} outside ${day.id}.items (0..${day.items.length - 1}, or -1)`);
+  ['board', 'alight', 'exit', 'note'].forEach(k => {
+    if (Object.prototype.hasOwnProperty.call(t, k)) err(`transit ${t.id}: unused field ${k} must be removed`);
+  });
   if (t.steps != null && !Array.isArray(t.steps)) { err(`transit ${t.id}: steps must be an array`); return; }
   (t.steps || []).forEach((step, i) => {
     const where = `transit ${t.id}: steps[${i}]`;

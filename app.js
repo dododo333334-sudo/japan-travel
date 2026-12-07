@@ -140,10 +140,6 @@
     return "train";
   };
   const transitIcon = (kind) => icons[kind] || icons.transport;
-  const pending = (v) => {
-    const s = (v == null ? "" : String(v)).trim();
-    return s ? esc(s) : `<span class="pending">待補</span>`;
-  };
   const routeText = (t) => [t.mode, t.line].map((x) => (x || "").trim()).filter(Boolean).join("／");
   const transitBtnHtml = (t, i) => {
     const kind = transitKind(t);
@@ -207,11 +203,7 @@
       </header>
       <div class="transit-body">
         ${fieldHtml("交通工具／路線", `<p>${route ? esc(route) : '<span class="pending">待補</span>'}</p>`)}
-        ${fieldHtml("上車站", `<p>${pending(t.board)}</p>`)}
-        ${fieldHtml("下車站", `<p>${pending(t.alight)}</p>`)}
-        ${fieldHtml("出口", `<p>${pending(t.exit)}</p>`)}
         ${fieldHtml("步驟", stepsInner)}
-        ${fieldHtml("備註", `<p>${pending(t.note)}</p>`)}
       </div>`;
   };
 
