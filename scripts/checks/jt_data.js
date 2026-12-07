@@ -17,7 +17,35 @@ const seen = new Set();
   if (!/^[a-z0-9-]+$/.test(t.id || '')) err(`transit id '${t.id}' must be lowercase-hyphen (used in URL hash)`);
   if (seen.has(t.id)) err(`duplicate transit id ${t.id}`); seen.add(t.id);
   const day = T.days.find(d => d.id === t.day);
-  if (!day) { err(`transit ${t.id}: unknown day ${t.day}`); return; }
-  if (!Number.isInteger(t.after) || t.after < -1 || t.after >= day.items.length) err(`transit ${t.id}: after=${t.after} outside ${day.id}.items (0..${day.items.length - 1}, or -1)`);
+  if (!day) err(`transit ${t.id}: unknown day ${t.day}`);
+  else if (!Number.isInteger(t.after) || t.after < -1 || t.after >= day.items.length) err(`transit ${t.id}: after=${t.after} outside ${day.id}.items (0..${day.items.length - 1}, or -1)`);
+  if (t.steps != null && !Array.isArray(t.steps)) { err(`transit ${t.id}: steps must be an array`); return; }
+  (t.steps || []).forEach((step, i) => {
+    const where = `transit ${t.id}: steps[${i}]`;
+    if (typeof step === 'string') {
+      if (!step.trim()) err(`${where} is empty`);
+      return;
+    }
+    if (!step || typeof step !== 'object' || Array.isArray(step)) {
+      err(`${where} must be a string or {text, img, alt}`);
+      return;
+    }
+    if (typeof step.text !== 'string' || !step.text.trim()) err(`${where} needs text`);
+    if (step.alt != null && typeof step.alt !== 'string') err(`${where} alt must be a string`);
+    if (step.img == null || step.img === '') return;
+    if (typeof step.img !== 'string') { err(`${where} img must be a string`); return; }
+    const img = step.img.trim();
+    if (!img || img.startsWith('/') || img.includes('\\') || img.split('/').includes('..') || /^[a-z][a-z0-9+.-]*:/i.test(img)) {
+      err(`${where} img must be a relative path inside the repo (got ${JSON.stringify(step.img)})`);
+      return;
+    }
+    const root = path.resolve(dir);
+    const fp = path.resolve(root, img);
+    if (fp !== root && !fp.startsWith(root + path.sep)) {
+      err(`${where} img escapes the repo: ${step.img}`);
+      return;
+    }
+    if (!fs.existsSync(fp) || !fs.statSync(fp).isFile()) err(`${where} image not found: ${step.img}`);
+  });
 });
 console.log(errs.join('\n') || 'ok'); process.exit(errs.length ? 1 : 0);

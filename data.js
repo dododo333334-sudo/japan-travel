@@ -13,7 +13,11 @@
  *   board     上車站，可空
  *   alight    下車站，可空
  *   exit      出口，可空
- *   steps     步驟字串陣列，空陣列顯示「待補」
+ *   steps     步驟陣列，空陣列顯示「待補」。
+ *             每步可以是字串，或 { text, img, alt }：
+ *               text  步驟說明
+ *               img   圖片相對路徑（可省略），例如 images/airport-to-nagoya/1-t2-train-sign.png
+ *               alt   圖片替代文字（可省略，省略時用 text）
  *   note      備註，可空
  * 之後只要把空欄位填上，頁面就會顯示，不必改 HTML。
  */
@@ -563,7 +567,29 @@ window.TRIP = {
       board: "",
       alight: "",
       exit: "",
-      steps: [],
+      steps: [
+        {
+          text: "從第二航廈出來後，跟著告示牌上「電車 Train」的方向走。",
+          img: "images/airport-to-nagoya/1-t2-train-sign.png",
+          alt: "第二航廈告示牌，右側標示電車 Train"
+        },
+        {
+          text: "出門後往左走，看到「空港駅方面行き 連絡バス（無料）」的牌子，搭免費接駁巴士到第一航廈。",
+          img: "images/airport-to-nagoya/2-shuttle-bus-sign.png",
+          alt: "免費接駁巴士立牌：空港駅方面行き 連絡バス（無料），箭頭指向 T1"
+        },
+        {
+          text: "到第一航廈後直走，搭電梯上 2 樓的交通廣場（Access Plaza），就會看到「名鉄線のりば」的告示牌。",
+          img: "images/airport-to-nagoya/3-meitetsu-sign.png",
+          alt: "交通廣場的名鉄線のりば告示牌"
+        },
+        "車票事先在 KKday 買好，到閘門旁邊的人工櫃台換成實體票。",
+        {
+          text: "看「発車ご案内」電子看板，確認要搭的那班車在第幾月台。",
+          img: "images/airport-to-nagoya/4-departure-board.png",
+          alt: "発車ご案内電子看板，顯示班次時間與月台"
+        }
+      ],
       note: ""
     },
     {
