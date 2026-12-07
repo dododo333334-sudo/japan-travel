@@ -10,15 +10,11 @@
  *   from, to  按鈕標題「from → to」
  *   mode      交通工具（名鐵／特急／巴士／地鐵…），空字串顯示「待補」
  *   line      路線名（東山線、名城線、飛驒號…），可空
- *   board     上車站，可空
- *   alight    下車站，可空
- *   exit      出口，可空
  *   steps     步驟陣列，空陣列顯示「待補」。
  *             每步可以是字串，或 { text, img, alt }：
  *               text  步驟說明
  *               img   圖片相對路徑（可省略），例如 images/airport-to-nagoya/1-t2-train-sign.png
  *               alt   圖片替代文字（可省略，省略時用 text）
- *   note      備註，可空
  * 之後只要把空欄位填上，頁面就會顯示，不必改 HTML。
  */
 window.TRIP = {
@@ -564,9 +560,6 @@ window.TRIP = {
       to: "名古屋站",
       mode: "名鐵",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
       steps: [
         {
           text: "從第二航廈出來後，跟著告示牌上「電車 Train」的方向走。",
@@ -589,8 +582,7 @@ window.TRIP = {
           img: "images/airport-to-nagoya/4-departure-board.png",
           alt: "発車ご案内電子看板，顯示班次時間與月台"
         }
-      ],
-      note: ""
+      ]
     },
     {
       id: "d2-nagoya-takayama",
@@ -600,11 +592,7 @@ window.TRIP = {
       to: "高山",
       mode: "特急",
       line: "飛驒號",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d2-oldtown-hidanosato",
@@ -614,11 +602,7 @@ window.TRIP = {
       to: "飛驒之里",
       mode: "巴士",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d2-hidanosato-ajikura",
@@ -628,11 +612,7 @@ window.TRIP = {
       to: "味藏天國",
       mode: "巴士",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d3-takayama-kamikochi",
@@ -642,11 +622,7 @@ window.TRIP = {
       to: "上高地",
       mode: "巴士",
       line: "高山巴士（經平湯轉乘）",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d3-kamikochi-takayama",
@@ -656,11 +632,7 @@ window.TRIP = {
       to: "高山",
       mode: "巴士",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d4-asahichi-shinhotaka",
@@ -670,11 +642,7 @@ window.TRIP = {
       to: "新穗高纜車",
       mode: "巴士",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d4-shinhotaka-takayama",
@@ -684,11 +652,7 @@ window.TRIP = {
       to: "高山",
       mode: "巴士",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d4-takayama-nagoya",
@@ -698,11 +662,7 @@ window.TRIP = {
       to: "名古屋",
       mode: "特急",
       line: "飛驒號",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d4-nagoya-sakae",
@@ -712,11 +672,7 @@ window.TRIP = {
       to: "榮 MIRAI TOWER",
       mode: "地鐵",
       line: "東山線",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d4-oasis-hotel",
@@ -726,11 +682,7 @@ window.TRIP = {
       to: "飯店",
       mode: "地鐵",
       line: "東山線",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d5-hotel-castle",
@@ -740,11 +692,7 @@ window.TRIP = {
       to: "名古屋城",
       mode: "",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d5-castle-yabaton",
@@ -754,11 +702,7 @@ window.TRIP = {
       to: "矢場とん",
       mode: "",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d5-osu-atsuta",
@@ -768,11 +712,7 @@ window.TRIP = {
       to: "熱田神宮",
       mode: "地鐵",
       line: "名城線",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d5-atsuta-hotel",
@@ -782,11 +722,7 @@ window.TRIP = {
       to: "飯店",
       mode: "地鐵",
       line: "名城線",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     },
     {
       id: "d6-nagoya-centrair",
@@ -796,11 +732,7 @@ window.TRIP = {
       to: "中部機場",
       mode: "名鐵",
       line: "",
-      board: "",
-      alight: "",
-      exit: "",
-      steps: [],
-      note: ""
+      steps: []
     }
   ],
   packing: [
