@@ -172,12 +172,28 @@
     return out.join("");
   };
   const fieldHtml = (label, inner) => `<section class="t-field"><h3>${esc(label)}</h3>${inner}</section>`;
+  const stepModel = (s) => {
+    if (s && typeof s === "object") {
+      const text = String(s.text ?? "").trim();
+      const img = String(s.img ?? "").trim();
+      const alt = String(s.alt ?? "").trim() || text;
+      return { text, img, alt };
+    }
+    const text = String(s ?? "").trim();
+    return { text, img: "", alt: text };
+  };
+  const stepItemHtml = (s) => {
+    const photo = s.img
+      ? `<button type="button" class="step-photo" data-zoom="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></button>`
+      : "";
+    return `<li>${esc(s.text)}${photo}</li>`;
+  };
   const transitPageHtml = (t) => {
     const title = `${t.from} → ${t.to}`;
     const route = routeText(t);
-    const steps = (t.steps || []).map((s) => String(s).trim()).filter(Boolean);
+    const steps = (t.steps || []).map(stepModel).filter((s) => s.text || s.img);
     const stepsInner = steps.length
-      ? `<ol>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`
+      ? `<ol class="step-list">${steps.map(stepItemHtml).join("")}</ol>`
       : `<p class="pending">待補</p>`;
     return `
       <header class="transit-head">
@@ -509,9 +525,40 @@
   let transitOpen = null;
   let transitFocus = null;
 
+  const zoom = document.createElement("div");
+  zoom.className = "zoom-overlay";
+  zoom.hidden = true;
+  zoom.innerHTML = `<button type="button" class="zoom-backdrop" data-zoom-close aria-label="關閉大圖"></button><figure class="zoom-frame"><img class="zoom-img" alt="" data-zoom-close><button type="button" class="zoom-x" data-zoom-close>關閉</button></figure>`;
+  document.body.appendChild(zoom);
+  const zoomImg = zoom.querySelector(".zoom-img");
+  let zoomOpen = false;
+  let zoomFocus = null;
+
+  const hideZoom = () => {
+    if (!zoomOpen) return;
+    zoom.hidden = true;
+    zoomOpen = false;
+    zoomImg.removeAttribute("src");
+    const backTo = zoomFocus;
+    zoomFocus = null;
+    if (backTo && typeof backTo.focus === "function") {
+      try { backTo.focus({ preventScroll: true }); } catch { /* ignore */ }
+    }
+  };
+  const showZoom = (src, alt, from) => {
+    zoomFocus = from || document.activeElement;
+    zoomImg.src = src;
+    zoomImg.alt = alt || "";
+    zoom.hidden = false;
+    zoomOpen = true;
+    const close = zoom.querySelector(".zoom-x");
+    if (close) close.focus({ preventScroll: true });
+  };
+
   const findTransit = (id) => (window.TRIP.transit || []).find((x) => x.id === id);
 
   const hideTransit = () => {
+    hideZoom();
     if (!transitOpen) return;
     overlay.hidden = true;
     document.body.classList.remove("transit-open");
@@ -526,6 +573,7 @@
   const showTransit = (id) => {
     const seg = findTransit(id);
     if (!seg) return false;
+    hideZoom();
     showDay(seg.day, { bump: false });
     sheet.innerHTML = transitPageHtml(seg);
     overlay.hidden = false;
@@ -596,6 +644,10 @@
     $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); scrollToSection("flights"); });
 
     document.addEventListener("click", (ev) => {
+      const zoomClose = ev.target.closest("[data-zoom-close]");
+      if (zoomClose) { hideZoom(); ev.preventDefault(); return; }
+      const zoomBtn = ev.target.closest("[data-zoom]");
+      if (zoomBtn) { showZoom(zoomBtn.dataset.zoom, zoomBtn.dataset.zoomAlt || "", zoomBtn); ev.preventDefault(); return; }
       const closeBtn = ev.target.closest("[data-transit-close]");
       if (closeBtn) { requestCloseTransit(); return; }
       const tr = ev.target.closest("[data-transit]");
@@ -638,6 +690,11 @@
       else spy();
     };
     document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && zoomOpen) {
+        ev.preventDefault();
+        hideZoom();
+        return;
+      }
       if (ev.key === "Escape" && transitOpen) {
         ev.preventDefault();
         requestCloseTransit();
