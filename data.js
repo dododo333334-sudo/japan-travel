@@ -112,13 +112,21 @@ window.TRIP = {
     {
       days: "10/23（六）–10/24（日）",
       nights: "連住2晚",
-      name: "三井花園飯店名古屋 Premier",
-      rating: "Google 4.3（2,682則）",
-      address: "名古屋市中村區名站4-11-27",
-      access: "名古屋站步行可到",
-      note: "",
+      name: "SONO Moon 名古屋",
+      rating: "Booking.com 8.0（2,281則）",
+      address: "名古屋市中村區名驛4-22-21",
+      access: "名古屋站步行約8分鐘、名鐵名古屋站約7分鐘",
+      note: "三人房（私人浴室＋浴缸）2晚 NT$6,298，含稅含早餐；免費取消到10/22前",
       flags: [],
-      maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2"
+      maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya",
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1" }],
+      backups: [
+        {
+          title: "ibis Styles Nagoya",
+          detail: "彈性方案2晚 NT$10,524，含稅；私人衛浴僅淋浴、不含早餐；名鐵站步行約7分鐘",
+          booking: "https://www.booking.com/hotel/jp/ibis-styles-nagoya.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1"
+        }
+      ]
     }
   ],
   days: [
@@ -395,10 +403,11 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "三井花園飯店名古屋 Premier（連住2晚）",
-          ratings: ["Google 4.3（2,682則）"],
-          meta: ["名古屋市中村區名站4-11-27", "名古屋站步行可到"],
-          maps: "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2"
+          title: "SONO Moon 名古屋（連住2晚）",
+          ratings: ["Booking.com 8.0（2,281則）"],
+          meta: ["名古屋市中村區名驛4-22-21", "名古屋站步行約8分鐘、名鐵名古屋站約7分鐘"],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1" }],
+          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
         }
       ]
     },
@@ -485,7 +494,7 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "三井花園飯店名古屋 Premier（第2晚）",
+          title: "SONO Moon 名古屋（第2晚）",
           body: []
         }
       ]
