@@ -220,7 +220,8 @@ a:hover { color: var(--ink); }
 .ov-day { font-size: 14px; letter-spacing: 0.03em; line-height: 1.2; }
 .ov-place { font-size: 11.5px; letter-spacing: 0.01em; line-height: 1.25; }
 
-.days-wrap { padding-top: 8px; touch-action: pan-y; }
+.days-wrap { padding-top: 8px; }
+#itinerary { touch-action: pan-y; }
 
 .day-block[hidden] { display: none; }
 .day-head { margin: 4px 0 18px; }

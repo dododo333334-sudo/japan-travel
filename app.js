@@ -638,21 +638,15 @@
     initReveal();
 
     /* ---------- swipe left/right to switch days ---------- */
-    const daysRoot = $("#days-root");
+    const itinerarySec = $("#itinerary");
     let swipeStart = null;
     let suppressClick = false;
-    daysRoot.addEventListener("touchstart", (ev) => {
-      if (ev.touches.length !== 1) { swipeStart = null; return; }
-      const t = ev.touches[0];
-      swipeStart = { x: t.clientX, y: t.clientY };
-    }, { passive: true });
-    daysRoot.addEventListener("touchend", (ev) => {
-      if (!swipeStart || ev.changedTouches.length !== 1) { swipeStart = null; return; }
-      const t = ev.changedTouches[0];
-      const dx = t.clientX - swipeStart.x;
-      const dy = t.clientY - swipeStart.y;
+    const trySwipe = (x, y) => {
+      if (!swipeStart) return;
+      const dx = x - swipeStart.x;
+      const dy = y - swipeStart.y;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       swipeStart = null;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       const ids = trip.days.map((d) => d.id);
       const cur = ids.findIndex((id) => {
         const b = document.getElementById(`day-${id}`);
@@ -662,7 +656,24 @@
       if (cur < 0 || nextIdx < 0 || nextIdx >= ids.length) return;
       suppressClick = Date.now();
       goDay(ids[nextIdx], { force: true });
+    };
+    itinerarySec.addEventListener("touchstart", (ev) => {
+      if (ev.touches.length !== 1) { swipeStart = null; return; }
+      const t = ev.touches[0];
+      swipeStart = { x: t.clientX, y: t.clientY };
     }, { passive: true });
+    itinerarySec.addEventListener("touchmove", (ev) => {
+      if (ev.touches.length !== 1) return;
+      const t = ev.touches[0];
+      trySwipe(t.clientX, t.clientY);
+    }, { passive: true });
+    itinerarySec.addEventListener("touchend", (ev) => {
+      if (ev.changedTouches.length !== 1) { swipeStart = null; return; }
+      const t = ev.changedTouches[0];
+      trySwipe(t.clientX, t.clientY);
+      swipeStart = null;
+    }, { passive: true });
+    itinerarySec.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
     document.addEventListener("click", (ev) => {
       if (suppressClick && Date.now() - suppressClick < 350) {
         suppressClick = false;
