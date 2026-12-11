@@ -184,6 +184,7 @@ a:hover { color: var(--ink); }
 .meta-list li { margin: 2px 0; font-size: 13.5px; }
 .stay-card, .ticket-card { display: flex; flex-direction: column; height: 100%; }
 .stay-card .actions { margin-top: auto; padding-top: 10px; }
+.stay-note { margin: 8px 0 0; font-size: 13.5px; color: var(--soft); }
 
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .flag {

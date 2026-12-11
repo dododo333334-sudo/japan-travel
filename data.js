@@ -87,13 +87,26 @@ window.TRIP = {
     {
       days: "10/21（四）–10/22（五）",
       nights: "連住2晚",
-      name: "hotel around TAKAYAMA, Ascend Hotel Collection",
-      rating: "Google 4.5（911則）",
-      address: "高山市花岡町1-42-7",
-      access: "高山站步行可到",
-      note: "",
-      flags: ["暫定"],
-      maps: "https://www.google.com/maps/search/?api=1&query=hotel%20around%20TAKAYAMA%20Ascend%20Hotel%20Collection"
+      name: "穂高荘 山の庵",
+      rating: "Booking.com 8.9（2,248則）",
+      address: "高山市初田町1-58",
+      access: "高山站、濃飛巴士站步行約5分鐘",
+      note: "高級間（私人浴室）2晚 NT$8,823，未含稅；免費取消到10/16前",
+      flags: [],
+      maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5",
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/hotakaso-yamano-iori.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1" }],
+      backups: [
+        {
+          title: "Chisun Grand Takayama",
+          detail: "彈性方案2晚 NT$13,049，未含稅；車站、巴士站步行約2–3分鐘；標準雙人房18 m²",
+          booking: "https://www.booking.com/hotel/jp/tisan-gurando-gao-shan.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1"
+        },
+        {
+          title: "EPH Takayama",
+          detail: "彈性方案2晚 NT$16,111，未含稅；車站、巴士站步行約2分鐘；雙床房22 m²",
+          booking: "https://www.booking.com/hotel/jp/eph-takayama.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1"
+        }
+      ]
     },
     {
       days: "10/23（六）–10/24（日）",
@@ -210,12 +223,13 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "hotel around TAKAYAMA, Ascend Hotel Collection",
-          flags: ["暫定"],
-          ratings: ["Google 4.5（911則）"],
-          meta: ["高山市花岡町1-42-7", "高山站步行可到"],
-          body: ["連住2晚，暫定"],
-          maps: "https://www.google.com/maps/search/?api=1&query=hotel%20around%20TAKAYAMA%20Ascend%20Hotel%20Collection"
+          title: "穂高荘 山の庵",
+          flags: [],
+          ratings: ["Booking.com 8.9（2,248則）"],
+          meta: ["高山市初田町1-58", "高山站、濃飛巴士站步行約5分鐘"],
+          body: ["連住2晚，高級間（私人浴室）"],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/hotakaso-yamano-iori.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1" }],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
         }
       ]
     },
@@ -282,8 +296,8 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "hotel around TAKAYAMA（第2晚）",
-          flags: ["暫定"]
+          title: "穂高荘 山の庵（第2晚）",
+          flags: []
         }
       ]
     },
@@ -785,6 +799,6 @@ window.TRIP = {
   checklist: [
     "虎航 IT268 去程 2027 年起飛時間（訂票時看官網）",
     "2027 年上高地巴士時刻表、新穗高纜車秋季營業時間",
-    "hotel around TAKAYAMA 仍為暫定"
+    "高山住宿：穂高荘 山の庵 高級間訂房（免費取消到10/16前）"
   ]
 };

@@ -358,7 +358,16 @@
             <div class="stay-name">${esc(s.name)}</div>
             ${flagsHtml(s.flags)}
             <ul class="meta-list"><li>${esc(s.address)}</li><li>${esc(s.access)}</li></ul>
-            <div class="actions">${mapsBtn(s.maps)}</div>
+            ${s.note ? `<p class="stay-note">${esc(s.note)}</p>` : ""}
+            ${(s.backups || []).map((b) => `
+            <details class="backup">
+              <summary class="backup-toggle"><span>備案：${esc(b.title)}</span>${icons.chev}</summary>
+              <div class="backup-body">
+                <p>${esc(b.detail || "")}</p>
+                ${b.booking ? `<div class="actions"><a class="btn btn-ghost" href="${esc(b.booking)}" target="_blank" rel="noopener noreferrer">Booking.com</a></div>` : ""}
+              </div>
+            </details>`).join("")}
+            <div class="actions">${mapsBtn(s.maps)}${linksHtml(s.links || [])}</div>
           </article>`).join("")}
       </div>`;
     renderCountdown();
