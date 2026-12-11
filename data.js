@@ -125,6 +125,11 @@ window.TRIP = {
           title: "ibis Styles Nagoya",
           detail: "彈性方案2晚 NT$10,524，含稅；私人衛浴僅淋浴、不含早餐；名鐵站步行約7分鐘",
           booking: "https://www.booking.com/hotel/jp/ibis-styles-nagoya.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1"
+        },
+        {
+          title: "Comfort Hotel Era 名古屋名駅南",
+          detail: "最便宜2晚 NT$5,578，含稅；私人衛浴有浴缸、不含早餐；免費取消到10/21前；名鐵站步行約7分鐘",
+          booking: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1"
         }
       ]
     }
