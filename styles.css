@@ -216,7 +216,6 @@ a:hover { color: var(--ink); }
 .ov-card.bump { animation: bump 0.55s var(--spring); }
 @keyframes bump { 0% { transform: scale(0.82); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
 .ov-day { font-size: 22px; letter-spacing: 0.08em; line-height: 1.2; }
-.ov-date { font-size: 13px; color: var(--soft); letter-spacing: 0.06em; }
 .ov-place { font-size: 15px; letter-spacing: 0.03em; line-height: 1.35; }
 
 .days-wrap { padding-top: 8px; }

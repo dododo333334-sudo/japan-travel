@@ -42,14 +42,14 @@ window.TRIP = {
     }
   ],
   daySummary: [
-    { id: "d1", label: "D1", date: "10/20（三）", place: "抵達名古屋" },
-    { id: "d2", label: "D2", date: "10/21（四）", place: "高山" },
-    { id: "d3", label: "D3", date: "10/22（五）", place: "上高地" },
-    { id: "d4", label: "D4", date: "10/23（六）", place: "朝市＋新穗高→名古屋" },
-    { id: "d5", label: "D5", date: "10/24（日）", place: "名古屋一日" },
-    { id: "d6", label: "D6", date: "10/25（一）", place: "伴手禮→回台" }
+    { id: "d1", label: "10/20（三）", date: "10/20（三）", place: "抵達名古屋" },
+    { id: "d2", label: "10/21（四）", date: "10/21（四）", place: "高山" },
+    { id: "d3", label: "10/22（五）", date: "10/22（五）", place: "上高地" },
+    { id: "d4", label: "10/23（六）", date: "10/23（六）", place: "朝市＋新穗高→名古屋" },
+    { id: "d5", label: "10/24（日）", date: "10/24（日）", place: "名古屋一日" },
+    { id: "d6", label: "10/25（一）", date: "10/25（一）", place: "伴手禮→回台" }
   ],
-  extraFlightNote: "公休全部避開；D4 週六 MIRAI TOWER 開到 21:40",
+  extraFlightNote: "公休全部避開；10/23（六）MIRAI TOWER 開到 21:40",
   departureRules: {
     title: "出發日注意（原規則，10/20 出發已符合）",
     intro: "公休交叉後，最順的是 D1＝週三或週四出發（D2 落在週四或週五）。",
@@ -68,13 +68,13 @@ window.TRIP = {
     },
     {
       title: "上高地・奧飛驒 2日巴士套票（高山出發）",
-      detail: "¥10,500／人，用在 D3＋D4",
+      detail: "¥10,500／人，用在 10/22＋10/23",
       use: ""
     }
   ],
   stays: [
     {
-      days: "D1",
+      days: "10/20（三）",
       nights: "只住一晚",
       name: "名鐵Inn名古屋站新幹線口",
       rating: "Google 4.2（1,677則）",
@@ -85,7 +85,7 @@ window.TRIP = {
       maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%82%A4%E3%83%B3%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3"
     },
     {
-      days: "D2–D3",
+      days: "10/21（四）–10/22（五）",
       nights: "連住2晚",
       name: "hotel around TAKAYAMA, Ascend Hotel Collection",
       rating: "Google 4.5（911則）",
@@ -96,7 +96,7 @@ window.TRIP = {
       maps: "https://www.google.com/maps/search/?api=1&query=hotel%20around%20TAKAYAMA%20Ascend%20Hotel%20Collection"
     },
     {
-      days: "D4–D5",
+      days: "10/23（六）–10/24（日）",
       nights: "連住2晚",
       name: "三井花園飯店名古屋 Premier",
       rating: "Google 4.3（2,682則）",
@@ -110,7 +110,7 @@ window.TRIP = {
   days: [
     {
       id: "d1",
-      label: "D1",
+      label: "10/20（三）",
       date: "10/20（三）",
       title: "抵達名古屋",
       items: [
@@ -144,7 +144,7 @@ window.TRIP = {
     },
     {
       id: "d2",
-      label: "D2",
+      label: "10/21（四）",
       date: "10/21（四）",
       title: "高山：陣屋＋老街＋飛驒之里",
       items: [
@@ -221,7 +221,7 @@ window.TRIP = {
     },
     {
       id: "d3",
-      label: "D3",
+      label: "10/22（五）",
       date: "10/22（五）",
       title: "上高地一日（大正池→河童橋→明神池）",
       items: [
@@ -289,7 +289,7 @@ window.TRIP = {
     },
     {
       id: "d4",
-      label: "D4",
+      label: "10/23（六）",
       date: "10/23（六）",
       title: "朝市＋新穗高纜車 → 回名古屋",
       items: [
@@ -388,7 +388,7 @@ window.TRIP = {
     },
     {
       id: "d5",
-      label: "D5",
+      label: "10/24（日）",
       date: "10/24（日）",
       title: "名古屋一日（由北往南）",
       items: [
@@ -476,7 +476,7 @@ window.TRIP = {
     },
     {
       id: "d6",
-      label: "D6",
+      label: "10/25（一）",
       date: "10/25（一）",
       title: "名古屋站買伴手禮 → 回台",
       items: [
@@ -524,7 +524,7 @@ window.TRIP = {
   ],
   souvenirs: {
     takayama: {
-      title: "高山（D4 宮川朝市／老街）",
+      title: "高山（10/23 宮川朝市／老街）",
       columns: ["品項", "價格", "保存", "哪裡買"],
       rows: [
         ["さるぼぼ", "¥800–7,200（依大小）", "民藝品無期限", "朝市、飛騨物產館"],
@@ -535,12 +535,12 @@ window.TRIP = {
       notes: ["飛驒牛時雨煮等肉製品不能帶回台灣。"]
     },
     nagoya: {
-      title: "名古屋（D6 名古屋站）",
+      title: "名古屋（10/25 名古屋站）",
       columns: ["品項", "價格", "保存"],
       rows: [
         ["ゆかり（坂角蝦仙貝）黃金罐10片", "¥918", "常溫60天"],
         ["青柳ういろう ひとくち 5個", "¥518", "20天"],
-        ["赤福餅 8個", "¥900", "3天（D6買）"],
+        ["赤福餅 8個", "¥900", "3天（10/25買）"],
         ["ぴよりん", "—", "當天吃"],
         ["小倉トーストラングドシャ 10片", "¥1,240", "看包裝"]
       ],

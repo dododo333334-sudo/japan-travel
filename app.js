@@ -372,7 +372,6 @@
         ${trip.daySummary.map((d, i) => `
           <button class="ov-card" type="button" role="tab" data-go="${esc(d.id)}" aria-controls="day-${esc(d.id)}" aria-selected="${i === 0 ? "true" : "false"}">
             <span class="ov-day">${esc(d.label)}</span>
-            <span class="ov-date">${esc(d.date)}</span>
             <span class="ov-place">${esc(d.place)}</span>
           </button>`).join("")}
       </div>`;
@@ -393,7 +392,7 @@
       ${trip.days.map((day, i) => `
         <div class="day-block" id="day-${esc(day.id)}" ${i === 0 ? "" : "hidden"}>
           <div class="day-head">
-            <h2>${esc(day.label)} ${esc(day.date)}</h2>
+            <h2>${esc(day.label)}</h2>
             <p>${esc(day.title)}</p>
           </div>
           <div class="timeline">${timelineHtml(day, byDay[day.id] || {})}</div>
