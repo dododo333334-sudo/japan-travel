@@ -195,15 +195,16 @@ a:hover { color: var(--ink); }
 
 /* —— 行程總覽 band —— */
 .overview-band { background: var(--sky-tint); border-bottom: 3px solid var(--ink); }
-.overview-band .wrap { padding-bottom: 26px; }
-.overview-band .section-head { margin-top: 6px; }
-.ov-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-@media (min-width: 720px) { .ov-grid { grid-template-columns: repeat(3, 1fr); } }
+.overview-band .wrap { padding-top: 14px; padding-bottom: 16px; }
+.overview-band .section-head { margin: 2px 0 10px; }
+.overview-band .section-head h2 { font-size: 19px; }
+.ov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 720px) { .ov-grid { grid-template-columns: repeat(6, 1fr); } }
 .ov-card {
   appearance: none; text-align: left;
-  display: flex; flex-direction: column; gap: 2px;
-  background: var(--paper); border: 3px solid var(--ink); border-radius: 20px;
-  padding: 12px 14px 14px; min-height: 44px;
+  display: flex; flex-direction: column; gap: 1px;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px;
+  padding: 8px 10px 9px; min-height: 44px;
 }
 .ov-card[aria-selected="true"] {
   background: var(--yellow);
@@ -216,8 +217,8 @@ a:hover { color: var(--ink); }
 }
 .ov-card.bump { animation: bump 0.55s var(--spring); }
 @keyframes bump { 0% { transform: scale(0.82); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
-.ov-day { font-size: 22px; letter-spacing: 0.08em; line-height: 1.2; }
-.ov-place { font-size: 15px; letter-spacing: 0.03em; line-height: 1.35; }
+.ov-day { font-size: 16px; letter-spacing: 0.04em; line-height: 1.2; }
+.ov-place { font-size: 12.5px; letter-spacing: 0.02em; line-height: 1.3; }
 
 .days-wrap { padding-top: 8px; }
 
