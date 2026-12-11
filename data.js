@@ -76,13 +76,14 @@ window.TRIP = {
     {
       days: "10/20（三）",
       nights: "只住一晚",
-      name: "名鐵Inn名古屋站新幹線口",
-      rating: "Google 4.2（1,677則）",
-      address: "名古屋市中村區則武1-6-3",
-      access: "名古屋站新幹線口步行即到",
-      note: "選便宜方便的",
+      name: "相鐵 Fresa Inn 名古屋櫻通口",
+      rating: "Booking.com 8.5（1,531則）",
+      address: "名古屋市中村區名驛4-4-15",
+      access: "名鐵名古屋站步行約3分鐘、JR名古屋站約6–7分鐘",
+      note: "雙人房1晚 NT$1,937，含稅；免費取消到10/19前",
       flags: [],
-      maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%82%A4%E3%83%B3%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3"
+      maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi",
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=2&no_rooms=1" }]
     },
     {
       days: "10/21（四）–10/22（五）",
@@ -138,11 +139,12 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "名鐵Inn名古屋站新幹線口",
-          ratings: ["Google 4.2（1,677則）"],
-          meta: ["名古屋市中村區則武1-6-3", "名古屋站新幹線口步行即到"],
+          title: "相鐵 Fresa Inn 名古屋櫻通口",
+          ratings: ["Booking.com 8.5（1,531則）"],
+          meta: ["名古屋市中村區名驛4-4-15", "名鐵名古屋站步行約3分鐘、JR名古屋站約6–7分鐘"],
           body: ["只住一晚，選便宜方便的"],
-          maps: "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%82%A4%E3%83%B3%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3"
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=2&no_rooms=1" }],
+          maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi"
         },
         {
           type: "food",
