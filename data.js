@@ -177,6 +177,14 @@ window.TRIP = {
       title: "高山：陣屋＋老街＋飛驒之里",
       items: [
         {
+          type: "hotel",
+          at: "",
+          time: "出發",
+          title: "相鐵 Fresa Inn 名古屋櫻通口",
+          body: ["從飯店出發，走路約6–7分鐘到名古屋站"],
+          maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi"
+        },
+        {
           type: "transport",
           at: "08:00",
           time: "08:00 左右",
@@ -255,6 +263,14 @@ window.TRIP = {
       title: "上高地一日（大正池→河童橋→明神池）",
       items: [
         {
+          type: "hotel",
+          at: "",
+          time: "出發",
+          title: "穂高荘 山の庵",
+          body: ["從飯店出發，走路約5分鐘到高山濃飛巴士站"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
+        },
+        {
           type: "transport",
           at: "07:00",
           time: "07:00",
@@ -323,11 +339,12 @@ window.TRIP = {
       title: "朝市＋新穗高纜車 → 回名古屋",
       items: [
         {
-          type: "note",
+          type: "hotel",
           at: "",
           time: "早上",
-          title: "退房，行李寄高山站置物櫃",
-          body: []
+          title: "穂高荘 山の庵",
+          body: ["退房，行李寄高山站置物櫃"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
         },
         {
           type: "spot",
@@ -423,6 +440,14 @@ window.TRIP = {
       title: "名古屋一日（由北往南）",
       items: [
         {
+          type: "hotel",
+          at: "",
+          time: "出發",
+          title: "SONO Moon 名古屋",
+          body: ["從飯店出發"],
+          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
+        },
+        {
           type: "spot",
           at: "09:00",
           time: "09:00",
@@ -511,11 +536,12 @@ window.TRIP = {
       title: "名古屋站買伴手禮 → 回台",
       items: [
         {
-          type: "note",
+          type: "hotel",
           at: "",
           time: "早上",
-          title: "退房，行李寄名古屋站",
-          body: []
+          title: "SONO Moon 名古屋",
+          body: ["退房，行李寄名古屋站"],
+          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
         },
         {
           type: "shop",
@@ -617,7 +643,7 @@ window.TRIP = {
     {
       id: "d2-nagoya-takayama",
       day: "d2",
-      after: -1,
+      after: 0,
       from: "名古屋",
       to: "高山",
       mode: "特急",
@@ -627,7 +653,7 @@ window.TRIP = {
     {
       id: "d2-oldtown-hidanosato",
       day: "d2",
-      after: 2,
+      after: 3,
       from: "高山老街",
       to: "飛驒之里",
       mode: "巴士",
@@ -637,7 +663,7 @@ window.TRIP = {
     {
       id: "d2-hidanosato-ajikura",
       day: "d2",
-      after: 3,
+      after: 4,
       from: "飛驒之里",
       to: "味藏天國",
       mode: "巴士",
@@ -647,7 +673,7 @@ window.TRIP = {
     {
       id: "d3-takayama-kamikochi",
       day: "d3",
-      after: -1,
+      after: 0,
       from: "高山",
       to: "上高地",
       mode: "巴士",
@@ -657,7 +683,7 @@ window.TRIP = {
     {
       id: "d3-kamikochi-takayama",
       day: "d3",
-      after: 3,
+      after: 4,
       from: "上高地",
       to: "高山",
       mode: "巴士",
@@ -717,7 +743,7 @@ window.TRIP = {
     {
       id: "d5-hotel-castle",
       day: "d5",
-      after: -1,
+      after: 0,
       from: "飯店",
       to: "名古屋城",
       mode: "",
@@ -727,7 +753,7 @@ window.TRIP = {
     {
       id: "d5-castle-yabaton",
       day: "d5",
-      after: 0,
+      after: 1,
       from: "名古屋城",
       to: "矢場とん",
       mode: "",
@@ -737,7 +763,7 @@ window.TRIP = {
     {
       id: "d5-osu-atsuta",
       day: "d5",
-      after: 2,
+      after: 3,
       from: "大須",
       to: "熱田神宮",
       mode: "地鐵",
@@ -747,7 +773,7 @@ window.TRIP = {
     {
       id: "d5-atsuta-hotel",
       day: "d5",
-      after: 4,
+      after: 5,
       from: "熱田",
       to: "飯店",
       mode: "地鐵",
