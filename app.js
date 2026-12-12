@@ -28,7 +28,8 @@
     gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 6h-2.18c.11-.31.18-.65.18-1A3 3 0 0 0 15 2c-1.54 0-2.5 1.16-3 2.11C11.5 3.16 10.54 2 9 2a3 3 0 0 0-3 3c0 .35.07.69.18 1H4v15h16V6zM15 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM8 5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 15H6v-6h6v6zm8 0h-6v-6h6v6z"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>',
     bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 6V5a5 5 0 0 0-10 0v1H4v15h16V6h-3zM9 5a3 3 0 0 1 6 0v1H9V5zm8 8h-2v-2H9v2H7V8h10v5z"/></svg>',
-    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 5.1 9 3 3 5.1v15.8L9 18.9l6 2.1 6-2.1V3.1L15 5.1zM9 5.2l6 2.1v11.5l-6-2.1V5.2z"/></svg>'
+    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 5.1 9 3 3 5.1v15.8L9 18.9l6 2.1 6-2.1V3.1L15 5.1zM9 5.2l6 2.1v11.5l-6-2.1V5.2z"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>'
   };
 
   const HERO_SVG = `
@@ -436,8 +437,105 @@
       <p class="end-mark" aria-hidden="true">おつかれさま</p>`;
   };
 
+  /* ---------- ledger section ---------- */
+  const LEDGER_CATS = ["交通", "住宿", "餐飲", "門票", "購物", "其他"];
+  const LEDGER_RATE_DEFAULT = 0.21;
+  const getLedger = () => {
+    if (!state.ledger || !Array.isArray(state.ledger.entries)) state.ledger = { rate: LEDGER_RATE_DEFAULT, entries: [] };
+    if (typeof state.ledger.rate !== "number" || !(state.ledger.rate > 0)) state.ledger.rate = LEDGER_RATE_DEFAULT;
+    return state.ledger;
+  };
+  const fmtJPY = (n) => `¥${Math.round(n).toLocaleString("ja-JP")}`;
+  const fmtTWD = (n) => `NT$${Math.round(n).toLocaleString("zh-TW")}`;
+  const ledgerDefaultDate = () => {
+    const now = new Date();
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    return iso >= "2027-10-20" && iso <= "2027-10-25" ? iso : "2027-10-20";
+  };
+  const renderLedger = (root) => {
+    const ledger = getLedger();
+    const entries = [...ledger.entries].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id));
+    const rate = ledger.rate;
+    const total = entries.reduce((sum, e) => sum + e.jpy, 0);
+    const adam = entries.filter((e) => e.payer === "Adam").reduce((sum, e) => sum + e.jpy, 0);
+    const gf = total - adam;
+    const diff = adam - total / 2;
+    let settle;
+    if (!entries.length) settle = "還沒有記帳，先加一筆吧。";
+    else if (Math.abs(diff) < 1) settle = "兩人剛好平分，不用再算了。";
+    else if (diff > 0) settle = `女友再給 Adam ${fmtJPY(diff)}（約 ${fmtTWD(diff * rate)}）就平分了。`;
+    else settle = `Adam 再給女友 ${fmtJPY(-diff)}（約 ${fmtTWD(-diff * rate)}）就平分了。`;
+    const catLine = LEDGER_CATS.map((c) => {
+      const sum = entries.filter((e) => e.cat === c).reduce((s, e) => s + e.jpy, 0);
+      return sum ? `${c} ${fmtJPY(sum)}` : "";
+    }).filter(Boolean).join(" · ");
+    const rows = entries.map((e) => `
+      <li class="ledger-row">
+        <span class="ledger-date">${esc(e.date.slice(5).replace("-", "/"))}</span>
+        <span class="ledger-item"><span class="name">${esc(e.item)}</span><br><span class="cat">${esc(e.cat)}</span></span>
+        <span class="payer ${e.payer === "Adam" ? "payer-adam" : "payer-gf"}">${e.payer === "Adam" ? "Adam 付" : "女友付"}</span>
+        <span class="ledger-amt"><span class="jpy">${fmtJPY(e.jpy)}</span><br><span class="twd">約 ${fmtTWD(e.jpy * rate)}</span></span>
+        <button type="button" class="ledger-del" data-ledger-del="${e.id}" aria-label="刪除這筆">×</button>
+      </li>`).join("");
+    root.innerHTML = `
+      <div class="section-head"><span class="ico yellow" aria-hidden="true">${icons.wallet}</span><h2>旅費記帳</h2></div>
+      <div class="ledger-stats">
+        <div class="ledger-stat"><div class="stat-label">總花費</div><div class="stat-jpy">${fmtJPY(total)}</div><div class="stat-twd">約 ${fmtTWD(total * rate)}</div></div>
+        <div class="ledger-stat"><div class="stat-label">Adam 付了</div><div class="stat-jpy">${fmtJPY(adam)}</div><div class="stat-twd">約 ${fmtTWD(adam * rate)}</div></div>
+        <div class="ledger-stat"><div class="stat-label">女友付了</div><div class="stat-jpy">${fmtJPY(gf)}</div><div class="stat-twd">約 ${fmtTWD(gf * rate)}</div></div>
+      </div>
+      <div class="card ledger-settle">${esc(settle)}${catLine ? `<div class="ledger-cats">${esc(catLine)}</div>` : ""}</div>
+      <div class="card ledger-form-card">
+        <form class="ledger-form" id="ledger-form">
+          <div class="row-2">
+            <div><label for="lg-date">日期</label><input id="lg-date" type="date" min="2027-10-20" max="2027-10-25" value="${ledgerDefaultDate()}" required></div>
+            <div><label for="lg-amt">金額（日圓）</label><input id="lg-amt" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 1200" required></div>
+          </div>
+          <div><label for="lg-item">項目</label><input id="lg-item" type="text" placeholder="例如 晚餐、車票、伴手禮" maxlength="40" required></div>
+          <div class="row-2">
+            <div><label for="lg-cat">分類</label><select id="lg-cat">${LEDGER_CATS.map((c) => `<option>${c}</option>`).join("")}</select></div>
+            <div><label for="lg-payer">誰付的</label><select id="lg-payer"><option>Adam</option><option>女友</option></select></div>
+          </div>
+          <button class="btn ledger-add" type="submit">＋ 記一筆</button>
+        </form>
+      </div>
+      <label class="ledger-rate">匯率：1 日圓 ＝ <input id="lg-rate" type="number" inputmode="decimal" min="0.01" step="0.01" value="${rate}"> 台幣</label>
+      ${entries.length ? `<ul class="ledger-list">${rows}</ul>` : `<p class="ledger-empty">還沒有任何花費紀錄。</p>`}
+      <p class="source">記帳只存在這支手機的瀏覽器裡，換裝置或清除瀏覽資料會不見；匯率可以自己改，台幣金額是換算參考。</p>
+      <p class="end-mark" aria-hidden="true">おつかれさま</p>`;
+    $("#ledger-form", root).addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const date = $("#lg-date", root).value;
+      const item = $("#lg-item", root).value.trim();
+      const jpy = Math.round(Number($("#lg-amt", root).value));
+      const cat = $("#lg-cat", root).value;
+      const payer = $("#lg-payer", root).value;
+      if (!date || !item || !(jpy > 0)) return;
+      getLedger().entries.push({ id: Date.now(), date, item, cat, jpy, payer });
+      saveState();
+      renderLedger(root);
+    });
+    $("#lg-rate", root).addEventListener("change", (ev) => {
+      const v = Number(ev.target.value);
+      if (v > 0) { getLedger().rate = v; saveState(); renderLedger(root); }
+      else ev.target.value = getLedger().rate;
+    });
+    if (!root.dataset.ledgerBound) {
+      root.dataset.ledgerBound = "1";
+      root.addEventListener("click", (ev) => {
+        const del = ev.target.closest("[data-ledger-del]");
+        if (!del) return;
+        const id = Number(del.dataset.ledgerDel);
+        const l = getLedger();
+        l.entries = l.entries.filter((e) => e.id !== id);
+        saveState();
+        renderLedger(root);
+      });
+    }
+  };
+
   /* ---------- sections: one visible at a time, swipe to switch ---------- */
-  const SECS = ["flights", "itinerary", "prep"];
+  const SECS = ["flights", "itinerary", "prep", "ledger"];
   let activeSec = "flights";
 
   const movePill = () => {
@@ -623,10 +721,11 @@
     renderOverview($("#overview-root"), trip);
     renderDays($("#days-root"), trip);
     renderPrep($("#prep-root"), trip);
+    renderLedger($("#ledger-root"));
     $$("[data-list-card]").forEach((c) => updateProg(c));
     initReveal();
 
-    /* ---------- swipe left/right: flights <-> day 1..6 <-> prep ---------- */
+    /* ---------- swipe left/right: flights <-> day 1..6 <-> prep <-> ledger ---------- */
     let swipeStart = null;
     let suppressClick = false;
     const trySwipe = (x, y) => {
@@ -639,6 +738,8 @@
       let handled = false;
       if (activeSec === "flights" && dir > 0) { showSection("itinerary", dx); handled = true; }
       else if (activeSec === "prep" && dir < 0) { showSection("itinerary", dx); handled = true; }
+      else if (activeSec === "prep" && dir > 0) { showSection("ledger", dx); handled = true; }
+      else if (activeSec === "ledger" && dir < 0) { showSection("prep", dx); handled = true; }
       else if (activeSec === "itinerary") {
         const cur = trip.days.findIndex((d) => {
           const b = document.getElementById(`day-${d.id}`);

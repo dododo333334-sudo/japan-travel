@@ -589,3 +589,36 @@ body.transit-open { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal:not(.in) { opacity: 1; }
 }
+
+/* —— 旅費記帳 —— */
+.nav-track[data-active="ledger"] { --pill: var(--blue); }
+.ledger-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.ledger-stat { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); padding: 12px 8px; text-align: center; }
+.ledger-stat .stat-label { font-size: 13px; letter-spacing: 0.12em; color: var(--soft); }
+.ledger-stat .stat-jpy { font-size: 19px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+.ledger-stat .stat-twd { font-size: 12px; color: var(--soft); }
+.ledger-settle { margin-bottom: 12px; background: var(--yellow); font-size: 15px; }
+.ledger-cats { margin-top: 8px; font-size: 13px; color: var(--ink); }
+.ledger-form-card { padding: 16px; margin-bottom: 12px; }
+.ledger-form { display: grid; gap: 12px; }
+.ledger-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ledger-form label { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--soft); margin-bottom: 4px; }
+.ledger-form input, .ledger-form select { width: 100%; min-height: 44px; padding: 8px 12px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; font-size: 16px; color: var(--ink); }
+.ledger-add { width: 100%; background: var(--green); }
+.ledger-rate { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 12px; }
+.ledger-rate input { width: 88px; min-height: 40px; padding: 6px 10px; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; font-size: 16px; text-align: center; color: var(--ink); }
+.ledger-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ledger-row { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 12px; }
+.ledger-date { font-size: 13px; color: var(--soft); white-space: nowrap; }
+.ledger-item { flex: 1; min-width: 0; }
+.ledger-item .name { font-size: 15px; overflow-wrap: anywhere; }
+.ledger-item .cat { font-size: 12px; color: var(--soft); }
+.payer { font-size: 12px; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.payer-adam { background: var(--yellow); }
+.payer-gf { background: var(--coral); }
+.ledger-amt { text-align: right; white-space: nowrap; }
+.ledger-amt .jpy { font-weight: 700; }
+.ledger-amt .twd { font-size: 12px; color: var(--soft); }
+.ledger-del { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--paper); font-size: 17px; line-height: 1; color: var(--ink); }
+.ledger-del:active { transform: scale(0.9); }
+.ledger-empty { text-align: center; color: var(--soft); padding: 18px 0 6px; }
