@@ -140,6 +140,7 @@ window.TRIP = {
       label: "10/20（三）",
       date: "10/20（三）",
       title: "抵達名古屋",
+      weather: "名古屋：約 13–22°C，秋涼，傍晚帶件薄外套",
       items: [
         {
           type: "transport",
@@ -175,6 +176,7 @@ window.TRIP = {
       label: "10/21（四）",
       date: "10/21（四）",
       title: "高山：陣屋＋老街＋飛驒之里",
+      weather: "高山：約 8–16°C，早晚冷，洋蔥式穿搭",
       items: [
         {
           type: "hotel",
@@ -254,6 +256,7 @@ window.TRIP = {
       label: "10/22（五）",
       date: "10/22（五）",
       title: "上高地一日（大正池→河童橋→明神池）",
+      weather: "上高地：約 4–13°C，紅葉正盛，早晚冷",
       items: [
         {
           type: "hotel",
@@ -315,6 +318,7 @@ window.TRIP = {
       label: "10/23（六）",
       date: "10/23（六）",
       title: "朝市＋新穗高纜車 → 回名古屋",
+      weather: "高山約 6–15°C，新穗高山頂約 3–9°C；名古屋約 11–20°C",
       items: [
         {
           type: "hotel",
@@ -416,6 +420,7 @@ window.TRIP = {
       label: "10/24（日）",
       date: "10/24（日）",
       title: "名古屋一日（由北往南）",
+      weather: "名古屋：約 11–20°C，秋涼舒適",
       items: [
         {
           type: "hotel",
@@ -512,6 +517,7 @@ window.TRIP = {
       label: "10/25（一）",
       date: "10/25（一）",
       title: "名古屋站買伴手禮 → 回台",
+      weather: "名古屋：約 11–20°C",
       items: [
         {
           type: "hotel",

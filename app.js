@@ -403,9 +403,11 @@
           <div class="day-head">
             <h2>${esc(day.label)}</h2>
             <p>${esc(day.title)}</p>
+            ${day.weather ? `<p class="day-weather">天氣：${esc(day.weather)}</p>` : ""}
           </div>
           <div class="timeline">${timelineHtml(day, byDay[day.id] || {})}</div>
-        </div>`).join("")}`;
+        </div>`).join("")}
+      <p class="weather-note">天氣為歷年 10 月下旬平均，僅供穿衣參考；實際天氣請於出發前一週再查預報。</p>`;
   };
 
   /* ---------- prep section ---------- */
