@@ -616,11 +616,105 @@ window.TRIP = {
           img: "images/airport-to-nagoya/3-meitetsu-sign.png",
           alt: "交通廣場的名鉄線のりば告示牌"
         },
-        "車票事先在 KKday 買好，到閘門旁邊的人工櫃台換成實體票。",
         {
-          text: "看「発車ご案内」電子看板，確認要搭的那班車在第幾月台。",
-          img: "images/airport-to-nagoya/4-departure-board.png",
-          alt: "発車ご案内電子看板，顯示班次時間與月台"
+          text: "到售票機先點右上角的「中文」，切換成中文介面。",
+          img: "images/airport-to-nagoya/4-machine-chinese.jpg",
+          alt: "售票機首頁，右上角有中文按鈕"
+        },
+        {
+          text: "點左下角的「特別車両券（ミューチケット）」，買 μ 車票。",
+          img: "images/airport-to-nagoya/5-mu-ticket-button.jpg",
+          alt: "售票機首頁，左下角特別車両券按鈕"
+        },
+        {
+          text: "選「單程車票和特別車票（μ 車票）」，普通車票＋指定席一次買好。",
+          img: "images/airport-to-nagoya/6-single-plus-mu.jpg",
+          alt: "售票機畫面，選擇單程車票和特別車票"
+        },
+        {
+          text: "選人數：大人 2 人，確認後按確定。",
+          img: "images/airport-to-nagoya/7-passengers.jpg",
+          alt: "售票機選擇人數畫面"
+        },
+        {
+          text: "下車站選「名鉄名古屋站」。",
+          img: "images/airport-to-nagoya/8-destination-nagoya.jpg",
+          alt: "售票機選擇下車站，名鉄名古屋站"
+        },
+        {
+          text: "選座位時點「從座席表中選擇」，自己挑位置。",
+          img: "images/airport-to-nagoya/9-choose-seat.jpg",
+          alt: "售票機選擇座位方式，從座席表中選擇"
+        },
+        {
+          text: "在座位表上挑兩個連在一起的座位，按確定。",
+          img: "images/airport-to-nagoya/10-seat-map.jpg",
+          alt: "售票機座位表，2 號車廂座位"
+        },
+        {
+          text: "確認金額後，用現金或信用卡付款。",
+          img: "images/airport-to-nagoya/11-payment.jpg",
+          alt: "售票機付款畫面，可選現金或信用卡"
+        },
+        {
+          text: "機器會吐出普通車票＋μ 車票，兩張都要收好，進站時一起用。",
+          img: "images/airport-to-nagoya/12-tickets.jpg",
+          alt: "售票機吐出的普通車票"
+        },
+        {
+          text: "μ 車票插在座位前方的票夾，等列車長查票。",
+          img: "images/airport-to-nagoya/13-mu-ticket-holder.jpg",
+          alt: "μ 車票插在座位前方的票夾"
+        },
+        {
+          text: "進站前看「発車ご案内」，確認 μSKY 特急的發車時間與月台。",
+          img: "images/airport-to-nagoya/14-departure-board.jpg",
+          alt: "機場站發車看板，顯示 μSKY 特急班次"
+        },
+        {
+          text: "進站時只放小張的普通車票進閘門，μ 車票自己留著。",
+          img: "images/airport-to-nagoya/15-gate-small-ticket.jpg",
+          alt: "閘門口告示，只需放入小張車票"
+        },
+        {
+          text: "1 號月台是搭 μSKY 特急的地方。",
+          img: "images/airport-to-nagoya/16-platform-1.jpg",
+          alt: "1 號月台，μSKY 特急乘車處"
+        },
+        {
+          text: "到名古屋站後，搭電梯上 1 樓。",
+          img: "images/airport-to-nagoya/17-elevator.jpg",
+          alt: "名古屋站內電梯"
+        },
+        {
+          text: "上來後左轉就是廣小路口。",
+          img: "images/airport-to-nagoya/18-hirokoji-exit.jpg",
+          alt: "名古屋站外廣小路口"
+        },
+        {
+          text: "進來廣小路口後就右轉直走。",
+          img: "images/airport-to-nagoya/19-hirokoji-turn-right.jpg",
+          alt: "廣小路口內右轉直走"
+        },
+        {
+          text: "再往前走，右手邊就是櫻通口。",
+          img: "images/airport-to-nagoya/20-sakura-dori-ahead.jpg",
+          alt: "往前走，右手邊櫻通口方向"
+        },
+        {
+          text: "直走看到金時鐘後再右轉出去。",
+          img: "images/airport-to-nagoya/21-gold-clock.jpg",
+          alt: "名古屋站金時鐘"
+        },
+        {
+          text: "右轉就是櫻通口。",
+          img: "images/airport-to-nagoya/22-sakura-dori-right.jpg",
+          alt: "右轉方向櫻通口指示牌"
+        },
+        {
+          text: "走這邊的電扶梯出去就是櫻通口，飯店就在附近。",
+          img: "images/airport-to-nagoya/23-sakura-dori-escalator.jpg",
+          alt: "通往櫻通口的電扶梯"
         }
       ]
     },
