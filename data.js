@@ -145,7 +145,7 @@ window.TRIP = {
           type: "transport",
           at: "19:00",
           time: "19:00 左右",
-          title: "抵達中部機場 → 名鐵到名古屋站",
+          title: "中部機場",
           body: []
         },
         {
@@ -185,13 +185,6 @@ window.TRIP = {
           maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi"
         },
         {
-          type: "transport",
-          at: "08:00",
-          time: "08:00 左右",
-          title: "特急飛驒號 → 10:30 到高山",
-          body: ["行李先寄飯店"]
-        },
-        {
           type: "spot",
           at: "10:45",
           time: "10:45–12:00",
@@ -220,7 +213,7 @@ window.TRIP = {
           type: "spot",
           at: "",
           time: "下午",
-          title: "搭巴士到 飛驒之里",
+          title: "飛驒之里",
           ratings: ["Google 4.5（7,328則）"],
           hours: "8:30–17:00",
           body: ["待到約 16:00"],
@@ -271,13 +264,6 @@ window.TRIP = {
           maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
         },
         {
-          type: "transport",
-          at: "07:00",
-          time: "07:00",
-          title: "高山巴士 → 平湯 → 08:30 轉乘往上高地",
-          body: []
-        },
-        {
           type: "spot",
           at: "",
           time: "上午",
@@ -300,14 +286,6 @@ window.TRIP = {
           time: "下午",
           title: "河童橋 → 明神池 來回",
           body: []
-        },
-        {
-          type: "transport",
-          at: "15:30",
-          time: "15:30 或 16:00",
-          title: "巴士回高山",
-          flags: ["未確認"],
-          body: ["不能劃位、排隊依序上車", "2026 年末班 17:30，出發前要再查 2027 年時刻表"]
         },
         {
           type: "food",
@@ -360,7 +338,7 @@ window.TRIP = {
           type: "spot",
           at: "",
           time: "接著",
-          title: "巴士（套票）→ 新穗高纜車",
+          title: "新穗高纜車",
           ratings: ["Google 4.6（3,787則）"],
           hours: "Google 標示 9:00–15:30，出發前查秋季時刻",
           flags: ["未確認"],
@@ -382,8 +360,8 @@ window.TRIP = {
           type: "transport",
           at: "",
           time: "下午",
-          title: "巴士回高山 → 15:00 左右 特急飛驒號 → 19:00 前到名古屋",
-          body: []
+          title: "高山",
+          body: ["15:00 左右搭特急飛驒號，19:00 前到名古屋"]
         },
         {
           type: "food",
@@ -405,7 +383,7 @@ window.TRIP = {
           type: "spot",
           at: "",
           time: "夜景",
-          title: "地鐵東山線到榮（約5分）",
+          title: "榮",
           places: [
             {
               title: "中部電力 MIRAI TOWER",
@@ -493,7 +471,7 @@ window.TRIP = {
           type: "spot",
           at: "",
           time: "接著",
-          title: "地鐵名城線約10分 → 熱田神宮",
+          title: "熱田神宮",
           ratings: ["Google 4.5（24,253則）"],
           hours: "境內24小時",
           body: ["約 15:00 逛完（寶物館可能來不及）"],
@@ -572,7 +550,7 @@ window.TRIP = {
           type: "transport",
           at: "17:00",
           time: "17:00 左右",
-          title: "名鐵 → 中部機場 → IT269 起飛",
+          title: "中部機場",
           body: ["名古屋站到機場約 30–40 分", "IT269 20:05 起飛 → 22:30 到高雄"]
         }
       ]
@@ -648,12 +626,12 @@ window.TRIP = {
       to: "高山",
       mode: "特急",
       line: "飛驒號",
-      steps: []
+      steps: ["08:00 左右從名古屋站搭特急飛驒號，10:30 到高山", "行李先寄飯店"]
     },
     {
       id: "d2-oldtown-hidanosato",
       day: "d2",
-      after: 3,
+      after: 2,
       from: "高山老街",
       to: "飛驒之里",
       mode: "巴士",
@@ -663,7 +641,7 @@ window.TRIP = {
     {
       id: "d2-hidanosato-ajikura",
       day: "d2",
-      after: 4,
+      after: 3,
       from: "飛驒之里",
       to: "味藏天國",
       mode: "巴士",
@@ -678,17 +656,17 @@ window.TRIP = {
       to: "上高地",
       mode: "巴士",
       line: "高山巴士（經平湯轉乘）",
-      steps: []
+      steps: ["07:00 從高山出發，往平湯溫泉", "08:30 在平湯轉乘往上高地的巴士"]
     },
     {
       id: "d3-kamikochi-takayama",
       day: "d3",
-      after: 4,
+      after: 3,
       from: "上高地",
       to: "高山",
       mode: "巴士",
       line: "",
-      steps: []
+      steps: ["15:30 或 16:00 搭巴士回高山", "不能劃位、排隊依序上車", "2026 年末班 17:30，出發前要再查 2027 年時刻表"]
     },
     {
       id: "d4-asahichi-shinhotaka",
@@ -698,7 +676,7 @@ window.TRIP = {
       to: "新穗高纜車",
       mode: "巴士",
       line: "",
-      steps: []
+      steps: ["搭巴士（套票）"]
     },
     {
       id: "d4-shinhotaka-takayama",
@@ -728,7 +706,7 @@ window.TRIP = {
       to: "榮 MIRAI TOWER",
       mode: "地鐵",
       line: "東山線",
-      steps: []
+      steps: ["地鐵東山線，約5分"]
     },
     {
       id: "d4-oasis-hotel",
@@ -768,7 +746,7 @@ window.TRIP = {
       to: "熱田神宮",
       mode: "地鐵",
       line: "名城線",
-      steps: []
+      steps: ["地鐵名城線，約10分"]
     },
     {
       id: "d5-atsuta-hotel",
