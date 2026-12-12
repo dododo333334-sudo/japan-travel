@@ -81,9 +81,13 @@ a:hover { color: var(--ink); }
 .nav-track button[aria-current="true"] { color: var(--ink); }
 .nav-track button:active { transform: scale(0.92); }
 
-/* —— Layout —— */
-.sec { scroll-margin-top: var(--navh); }
-.sec + .sec { border-top: 3px solid var(--ink); }
+/* —— Layout: one section at a time, swipe left/right to switch —— */
+main { touch-action: pan-y; }
+.sec[hidden] { display: none; }
+.sec.slide-from-right { animation: secInRight 0.35s var(--spring) backwards; }
+.sec.slide-from-left { animation: secInLeft 0.35s var(--spring) backwards; }
+@keyframes secInRight { from { transform: translateX(48px); opacity: 0; } }
+@keyframes secInLeft { from { transform: translateX(-48px); opacity: 0; } }
 .wrap { max-width: 840px; margin: 0 auto; padding: 22px 16px 28px; }
 #flights-root { padding-top: 20px; }
 
@@ -221,7 +225,6 @@ a:hover { color: var(--ink); }
 .ov-place { font-size: 11.5px; letter-spacing: 0.01em; line-height: 1.25; }
 
 .days-wrap { padding-top: 8px; }
-#itinerary { touch-action: pan-y; }
 
 .day-block[hidden] { display: none; }
 .day-head { margin: 4px 0 18px; }

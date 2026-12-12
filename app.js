@@ -434,11 +434,9 @@
       <p class="end-mark" aria-hidden="true">おつかれさま</p>`;
   };
 
-  /* ---------- nav (scroll spy + fill pill) ---------- */
+  /* ---------- sections: one visible at a time, swipe to switch ---------- */
   const SECS = ["flights", "itinerary", "prep"];
   let activeSec = "flights";
-  let lockUntilIdle = false;
-  let lockTimer = 0;
 
   const movePill = () => {
     const track = $(".nav-track");
@@ -458,32 +456,20 @@
     if (!reduced()) { pill.classList.remove("squish"); void pill.offsetWidth; pill.classList.add("squish"); }
     movePill();
   };
-  const sectionTop = (id) => $("#" + id).getBoundingClientRect().top + window.scrollY;
-  const spy = () => {
-    if (lockUntilIdle) return;
-    const doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { setActive("prep"); return; }
-    const line = window.scrollY + NAV_H() + Math.max(120, window.innerHeight * 0.3);
-    let cur = "flights";
-    for (const id of SECS) if (sectionTop(id) <= line) cur = id;
-    setActive(cur);
-  };
-  const lockScroll = () => {
-    lockUntilIdle = true;
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(() => { lockUntilIdle = false; spy(); }, 220);
-  };
-  window.addEventListener("scroll", () => {
-    if (lockUntilIdle) { clearTimeout(lockTimer); lockTimer = setTimeout(() => { lockUntilIdle = false; spy(); }, 160); return; }
-    requestAnimationFrame(spy);
-  }, { passive: true });
-
-  const scrollToSection = (id, instant = false) => {
-    setActive(id);
-    lockScroll();
-    const top = id === "flights" ? 0 : sectionTop(id) - NAV_H();
-    window.scrollTo({ top, behavior: instant ? "instant" : behavior() });
-    if (history.replaceState) history.replaceState(null, "", `#${id}`);
+  /* dx < 0 means the user swiped left (moving forward): slide in from the right. */
+  const showSection = (id, dx = 0, keepHash = false) => {
+    const next = SECS.includes(id) ? id : "flights";
+    SECS.forEach((s) => { $("#" + s).hidden = s !== next; });
+    setActive(next);
+    const el = $("#" + next);
+    if (dx && !reduced()) {
+      el.classList.remove("slide-from-right", "slide-from-left");
+      void el.offsetWidth;
+      el.classList.add(dx < 0 ? "slide-from-right" : "slide-from-left");
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (!keepHash && history.replaceState) history.replaceState(null, "", `#${next}`);
+    return next;
   };
 
   /* ---------- days ---------- */
@@ -503,13 +489,13 @@
     return next;
   };
   const goDay = (id, { force = false, bump = true, instant = false } = {}) => {
+    const fromOther = activeSec !== "itinerary";
+    if (fromOther) showSection("itinerary", 0, true);
     const next = showDay(id, { bump });
     const wrap = $("#days-root");
     const target = wrap.getBoundingClientRect().top + window.scrollY - NAV_H();
     if (force || window.scrollY > target) {
-      setActive("itinerary");
-      lockScroll();
-      window.scrollTo({ top: target, behavior: instant ? "instant" : behavior() });
+      window.scrollTo({ top: target, behavior: instant || fromOther ? "instant" : behavior() });
     }
     if (history.replaceState) history.replaceState(null, "", `#${next}`);
   };
@@ -574,6 +560,7 @@
     const seg = findTransit(id);
     if (!seg) return false;
     hideZoom();
+    if (activeSec !== "itinerary") showSection("itinerary", 0, true);
     showDay(seg.day, { bump: false });
     sheet.innerHTML = transitPageHtml(seg);
     overlay.hidden = false;
@@ -637,8 +624,7 @@
     $$("[data-list-card]").forEach((c) => updateProg(c));
     initReveal();
 
-    /* ---------- swipe left/right to switch days ---------- */
-    const itinerarySec = $("#itinerary");
+    /* ---------- swipe left/right: flights <-> day 1..6 <-> prep ---------- */
     let swipeStart = null;
     let suppressClick = false;
     const trySwipe = (x, y) => {
@@ -647,33 +633,44 @@
       const dy = y - swipeStart.y;
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       swipeStart = null;
-      const ids = trip.days.map((d) => d.id);
-      const cur = ids.findIndex((id) => {
-        const b = document.getElementById(`day-${id}`);
-        return b && !b.hidden;
-      });
-      const nextIdx = dx < 0 ? cur + 1 : cur - 1;
-      if (cur < 0 || nextIdx < 0 || nextIdx >= ids.length) return;
-      suppressClick = Date.now();
-      goDay(ids[nextIdx], { force: true });
+      const dir = dx < 0 ? 1 : -1;
+      let handled = false;
+      if (activeSec === "flights" && dir > 0) { showSection("itinerary", dx); handled = true; }
+      else if (activeSec === "prep" && dir < 0) { showSection("itinerary", dx); handled = true; }
+      else if (activeSec === "itinerary") {
+        const cur = trip.days.findIndex((d) => {
+          const b = document.getElementById(`day-${d.id}`);
+          return b && !b.hidden;
+        });
+        const nextIdx = cur + dir;
+        if (cur >= 0 && nextIdx >= 0 && nextIdx < trip.days.length) {
+          goDay(trip.days[nextIdx].id, { force: true });
+          handled = true;
+        } else if (nextIdx >= trip.days.length) { showSection("prep", dx); handled = true; }
+        else if (nextIdx < 0) { showSection("flights", dx); handled = true; }
+      }
+      if (handled) suppressClick = Date.now();
     };
-    itinerarySec.addEventListener("touchstart", (ev) => {
-      if (ev.touches.length !== 1) { swipeStart = null; return; }
+    document.addEventListener("touchstart", (ev) => {
+      if (ev.touches.length !== 1 || ev.target.closest("header, .transit-overlay, .zoom-overlay")) {
+        swipeStart = null;
+        return;
+      }
       const t = ev.touches[0];
       swipeStart = { x: t.clientX, y: t.clientY };
     }, { passive: true });
-    itinerarySec.addEventListener("touchmove", (ev) => {
+    document.addEventListener("touchmove", (ev) => {
       if (ev.touches.length !== 1) return;
       const t = ev.touches[0];
       trySwipe(t.clientX, t.clientY);
     }, { passive: true });
-    itinerarySec.addEventListener("touchend", (ev) => {
+    document.addEventListener("touchend", (ev) => {
       if (ev.changedTouches.length !== 1) { swipeStart = null; return; }
       const t = ev.changedTouches[0];
       trySwipe(t.clientX, t.clientY);
       swipeStart = null;
     }, { passive: true });
-    itinerarySec.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
+    document.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
     document.addEventListener("click", (ev) => {
       if (suppressClick && Date.now() - suppressClick < 350) {
         suppressClick = false;
@@ -684,9 +681,11 @@
 
     $(".nav-track").addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-sec]");
-      if (b) scrollToSection(b.dataset.sec);
+      if (b && b.dataset.sec !== activeSec) {
+        showSection(b.dataset.sec, SECS.indexOf(b.dataset.sec) > SECS.indexOf(activeSec) ? -1 : 1);
+      }
     });
-    $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); scrollToSection("flights"); });
+    $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); showSection("flights", 1); });
 
     document.addEventListener("click", (ev) => {
       const zoomClose = ev.target.closest("[data-zoom-close]");
@@ -731,8 +730,8 @@
       }
       if (transitOpen) hideTransit();
       if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, instant: true });
-      else if (SECS.includes(raw) && raw !== "flights") scrollToSection(raw, true);
-      else spy();
+      else if (SECS.includes(raw)) showSection(raw);
+      else showSection("flights");
     };
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape" && zoomOpen) {
