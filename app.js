@@ -180,7 +180,7 @@
   };
   const stepItemHtml = (s) => {
     const photo = s.img
-      ? `<button type="button" class="step-photo" data-zoom="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></button>`
+      ? `<button type="button" class="step-photo" data-zoom="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" decoding="async"></button>`
       : "";
     return `<li>${esc(s.text)}${photo}</li>`;
   };
