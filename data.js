@@ -617,6 +617,46 @@ window.TRIP = {
           alt: "交通廣場的名鉄線のりば告示牌"
         },
         {
+          text: "從 2 樓的「國際線抵達出口」出來。",
+          img: "images/airport-to-nagoya/t1-1-arrival-exit.jpg",
+          alt: "2 樓國際線抵達出口"
+        },
+        {
+          text: "對面就有電梯可以到「3 樓出境大廳」。",
+          img: "images/airport-to-nagoya/t1-2-elevator-3f.jpg",
+          alt: "2 樓大廳對面的電梯"
+        },
+        {
+          text: "電梯旁邊也有一條路可以直達 3 樓出境大廳。",
+          img: "images/airport-to-nagoya/t1-3-walkway-3f.jpg",
+          alt: "電梯旁通往 3 樓的路"
+        },
+        {
+          text: "這裡是 3 樓出境大廳。",
+          img: "images/airport-to-nagoya/t1-4-departure-hall.jpg",
+          alt: "3 樓出境大廳"
+        },
+        {
+          text: "出來電梯後往右邊過去。",
+          img: "images/airport-to-nagoya/t1-5-after-elevator-right.jpg",
+          alt: "出電梯後往右邊走"
+        },
+        {
+          text: "有一條前往車站的連通道。",
+          img: "images/airport-to-nagoya/t1-6-corridor-station.jpg",
+          alt: "前往車站的連通道"
+        },
+        {
+          text: "出來這邊就是搭乘名鐵列車的地方。",
+          img: "images/airport-to-nagoya/t1-7-station-plaza.jpg",
+          alt: "搭乘名鐵列車的地方"
+        },
+        {
+          text: "出來左邊就是買票的地方。",
+          img: "images/airport-to-nagoya/t1-8-ticket-machines.jpg",
+          alt: "售票機在左邊"
+        },
+        {
           text: "到售票機先點右上角的「中文」，切換成中文介面。",
           img: "images/airport-to-nagoya/4-machine-chinese.jpg",
           alt: "售票機首頁，右上角有中文按鈕"
