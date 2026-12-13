@@ -18,7 +18,7 @@
  * 之後只要把空欄位填上，頁面就會顯示，不必改 HTML。
  */
 window.TRIP = {
-  title: "金秋飛驒・上高地",
+  title: "名古屋・飛驒・上高地秋日漫旅",
   subtitle: "六天五夜（10月底，Adam＋女友）",
   compiledAt: "2026-12-05",
   status: "已定案",

@@ -349,7 +349,7 @@
     root.innerHTML = `
       <div class="cover">
         ${HERO_SVG}
-        <h1 class="cover-title">金秋飛驒・上高地<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
+        <h1 class="cover-title">名古屋・飛驒・上高地秋日漫旅<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
         <p class="cover-dates">2027/10/20（三）～10/25（一）</p>
         <button type="button" class="countdown" id="countdown" data-n=""></button>
       </div>
