@@ -187,6 +187,7 @@ main { touch-action: pan-y; }
 .meta-list { margin: 8px 0 0; padding: 0; list-style: none; }
 .meta-list li { margin: 2px 0; font-size: 13.5px; }
 .stay-card, .ticket-card { display: flex; flex-direction: column; height: 100%; }
+.ticket-use { margin: 8px 0 0; font-size: 13.5px; color: var(--soft); }
 .stay-card .actions { margin-top: auto; padding-top: 10px; }
 .stay-note { margin: 8px 0 0; font-size: 13.5px; color: var(--soft); }
 

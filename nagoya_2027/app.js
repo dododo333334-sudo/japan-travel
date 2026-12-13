@@ -350,6 +350,7 @@
           <article class="card ticket-card">
             <div class="ticket-title">${esc(t.title)}</div>
             <p style="margin:0">${esc(t.detail)}</p>
+            ${t.use ? `<p class="ticket-use">${esc(t.use)}</p>` : ""}
           </article>`).join("")}
       </div>
       <div class="section-head"><span class="ico coral" aria-hidden="true">${icons.bed}</span><h2>住宿</h2></div>
