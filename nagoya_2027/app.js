@@ -619,13 +619,13 @@
     });
     return next;
   };
-  const goDay = (id, { force = false, bump = true, instant = false } = {}) => {
+  const goDay = (id, { force = false, bump = true, instant = false, keepScroll = false } = {}) => {
     const fromOther = activeSec !== "itinerary";
     if (fromOther) showSection("itinerary", 0, true);
     const next = showDay(id, { bump });
     const wrap = $("#days-root");
     const target = wrap.getBoundingClientRect().top + window.scrollY - NAV_H();
-    if (force || window.scrollY > target) {
+    if (!keepScroll && (force || window.scrollY > target)) {
       window.scrollTo({ top: target, behavior: instant || fromOther ? "instant" : behavior() });
     }
     if (history.replaceState) history.replaceState(null, "", `#${next}`);
@@ -641,6 +641,7 @@
   const sheet = overlay.querySelector(".transit-sheet");
   let transitOpen = null;
   let transitFocus = null;
+  let transitReturnY = null;
 
   const zoom = document.createElement("div");
   zoom.className = "zoom-overlay";
@@ -710,6 +711,7 @@
   const openTransit = (id) => {
     if (!findTransit(id)) return;
     if (!transitFocus) transitFocus = document.activeElement;
+    transitReturnY = window.scrollY;
     if (location.hash === `#transit/${id}`) { showTransit(id); return; }
     history.pushState({ transit: true, id }, "", `#transit/${id}`);
     showTransit(id);
@@ -726,6 +728,7 @@
     }
     const seg = findTransit((location.hash || "").slice(9));
     history.replaceState(null, "", seg ? `#${seg.day}` : "#itinerary");
+    transitReturnY = null;
     hideTransit();
   };
 
@@ -915,9 +918,12 @@
         return;
       }
       if (transitOpen) hideTransit();
-      if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, instant: true });
+      const retY = transitReturnY;
+      transitReturnY = null;
+      if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, instant: true, keepScroll: retY !== null });
       else if (SECS.includes(raw)) showSection(raw);
       else showSection("flights");
+      if (retY !== null) window.scrollTo({ top: retY, behavior: "instant" });
     };
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape" && zoomOpen) {
@@ -935,7 +941,8 @@
     requestAnimationFrame(settle);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
     window.addEventListener("hashchange", applyHash);
-    window.addEventListener("popstate", applyHash);
+    /* popstate 不另外接 applyHash：上一頁／下一頁只要 hash 有變就會觸發 hashchange，
+       兩個都接會讓同一次返回跑兩次 applyHash，第二次會把交通卡返回時還原的位置又捲回日程頂端。 */
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
