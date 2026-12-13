@@ -204,6 +204,7 @@
       </header>
       <div class="transit-body">
         ${fieldHtml("交通工具／路線", `<p>${route ? esc(route) : '<span class="pending">待補</span>'}</p>`)}
+        ${(t.links || []).length ? fieldHtml("購票", `<div class="actions">${linksHtml(t.links)}</div>`) : ""}
         ${fieldHtml("步驟", stepsInner)}
       </div>`;
   };

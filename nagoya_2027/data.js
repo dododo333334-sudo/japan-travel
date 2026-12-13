@@ -766,7 +766,8 @@ window.TRIP = {
       to: "高山",
       mode: "特急",
       line: "飛驒號",
-      steps: ["08:00 左右從名古屋站搭特急飛驒號，10:30 到高山", "行李先寄飯店"]
+      steps: ["08:00 左右從名古屋站搭特急飛驒號，10:30 到高山", "行李先寄飯店"],
+      links: [{ label: "e5489 線上訂票（JR 官方）", href: "https://e5489.jr-odekake.net/e5489/ibpc/CBTrainEntryExternalPC?LANG=tc" }]
     },
     {
       id: "d2-oldtown-hidanosato",
@@ -836,7 +837,8 @@ window.TRIP = {
       to: "名古屋",
       mode: "特急",
       line: "飛驒號",
-      steps: []
+      steps: [],
+      links: [{ label: "e5489 線上訂票（JR 官方）", href: "https://e5489.jr-odekake.net/e5489/ibpc/CBTrainEntryExternalPC?LANG=tc" }]
     },
     {
       id: "d4-nagoya-sakae",
