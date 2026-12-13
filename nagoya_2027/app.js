@@ -110,19 +110,22 @@
   };
 
   /* ---------- timeline ---------- */
-  const itemHtml = (item, i) => {
+  const itemHtml = (item, i, dayId, idx) => {
     const type = item.type || "note";
     const typeLabel = TYPE_LABEL[type] || "";
     const label = item.time && item.time !== typeLabel ? item.time : "";
     const at = (item.at || "").trim();
+    const ov = getTimeOverride(dayId, idx, item.title);
+    const shown = ov || at;
     return `
       <article class="t-item" data-type="${esc(type)}" style="--i:${i}">
-        <div class="t-clock${at ? "" : " empty"}" data-at="${esc(at)}">${at ? esc(at) : "--:--"}</div>
+        <div class="t-clock${shown ? "" : " empty"}${ov ? " edited" : ""}" data-at="${esc(shown)}"><input type="time" class="t-clock-input" value="${esc(shown)}" data-time data-day="${esc(dayId)}" data-idx="${idx}" data-title="${esc(item.title)}" data-default="${esc(at)}" aria-label="時間：${esc(item.title)}"></div>
         <div class="t-rail"><span class="t-dot">${icons[type] || icons.note}</span></div>
         <div class="t-card">
           <div class="t-time-row">
             ${label ? `<p class="t-time">${esc(label)}</p>` : ""}
             <span class="type-tag">${esc(typeLabel)}</span>
+            ${ov ? `<button type="button" class="t-reset" data-time-reset="${esc(dayId)}:${idx}">恢復預設</button>` : ""}
           </div>
           <h3 class="t-title">${esc(item.title)}</h3>
           ${flagsHtml(item.flags)}
@@ -163,7 +166,7 @@
     const pushSegs = (arr) => (arr || []).forEach((t) => { out.push(transitBtnHtml(t, i++)); });
     pushSegs(segs["-1"]);
     day.items.forEach((item, idx) => {
-      out.push(itemHtml(item, i++));
+      out.push(itemHtml(item, i++, day.id, idx));
       pushSegs(segs[String(idx)]);
     });
     return out.join("");
@@ -215,6 +218,14 @@
   try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { state = {}; }
   const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } };
   const isOn = (list, id) => Boolean(state[list] && state[list][id]);
+
+  /* ---------- timeline time overrides (user-edited, survives pushes) ---------- */
+  const timeOverrideKey = (dayId, idx) => `${dayId}:${idx}`;
+  const getTimeOverride = (dayId, idx, title) => {
+    const o = (state.timeOverrides || {})[timeOverrideKey(dayId, idx)];
+    if (!o || o.title !== title) return "";
+    return /^([01]\d|2[0-3]):[0-5]\d$/.test(o.at || "") ? o.at : "";
+  };
 
   const migrateOldChecklist = (trip) => {
     if (state.checklist) return;
@@ -338,7 +349,7 @@
     root.innerHTML = `
       <div class="cover">
         ${HERO_SVG}
-        <h1 class="cover-title">名古屋＋高山＋上高地<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
+        <h1 class="cover-title">金秋飛驒・上高地<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
         <p class="cover-dates">2027/10/20（三）～10/25（一）</p>
         <button type="button" class="countdown" id="countdown" data-n=""></button>
       </div>
@@ -410,7 +421,8 @@
           </div>
           <div class="timeline">${timelineHtml(day, byDay[day.id] || {})}</div>
         </div>`).join("")}
-      <p class="weather-note">天氣為歷年 10 月下旬平均，僅供穿衣參考；實際天氣請於出發前一週再查預報。</p>`;
+      <p class="weather-note">天氣為歷年 10 月下旬平均，僅供穿衣參考；實際天氣請於出發前一週再查預報。</p>
+      <p class="weather-note">時間軸左邊的時間點一下可以直接改，改過的會存在這支手機裡，網頁更新也不會不見。</p>`;
   };
 
   /* ---------- prep section ---------- */
@@ -803,6 +815,21 @@
       if (tr) { openTransit(tr.dataset.transit); ev.preventDefault(); return; }
       const go = ev.target.closest("[data-go]");
       if (go) { { const n = showDay(go.dataset.go); if (history.replaceState) history.replaceState(null, "", `#${n}`); } return; }
+      const trs = ev.target.closest("[data-time-reset]");
+      if (trs) {
+        const key = trs.dataset.timeReset || "";
+        if (state.timeOverrides) delete state.timeOverrides[key];
+        saveState();
+        const article = trs.closest(".t-item");
+        if (article) {
+          const input = article.querySelector("input[data-time]");
+          if (input) input.value = (input.dataset.default || "").trim();
+          const clock = article.querySelector(".t-clock");
+          if (clock) clock.classList.remove("edited");
+        }
+        trs.remove();
+        return;
+      }
       const cd = ev.target.closest("#countdown");
       if (cd && !reduced()) {
         $$(".dg", cd).forEach((d) => { d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; });
@@ -810,6 +837,38 @@
     });
 
     document.addEventListener("change", (ev) => {
+      const tinput = ev.target.closest("input[data-time]");
+      if (tinput) {
+        const dayId = tinput.dataset.day;
+        const idx = tinput.dataset.idx;
+        const title = tinput.dataset.title || "";
+        const def = (tinput.dataset.default || "").trim();
+        const val = (tinput.value || "").trim();
+        state.timeOverrides = state.timeOverrides || {};
+        const key = timeOverrideKey(dayId, idx);
+        const hasOv = Boolean(val) && val !== def;
+        if (hasOv) state.timeOverrides[key] = { at: val, title };
+        else delete state.timeOverrides[key];
+        saveState();
+        const article = tinput.closest(".t-item");
+        if (article) {
+          const clock = article.querySelector(".t-clock");
+          if (clock) clock.classList.toggle("edited", hasOv);
+          const timeRow = article.querySelector(".t-time-row");
+          if (timeRow) {
+            let btn = timeRow.querySelector("[data-time-reset]");
+            if (hasOv && !btn) {
+              btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "t-reset";
+              btn.dataset.timeReset = `${dayId}:${idx}`;
+              btn.textContent = "恢復預設";
+              timeRow.appendChild(btn);
+            } else if (!hasOv && btn) btn.remove();
+          }
+        }
+        return;
+      }
       const input = ev.target.closest("input[data-list]");
       if (!input) return;
       const { list, id } = input.dataset;
