@@ -119,7 +119,7 @@
     const shown = ov || at;
     return `
       <article class="t-item" data-type="${esc(type)}" style="--i:${i}">
-        <div class="t-clock${shown ? "" : " empty"}${ov ? " edited" : ""}" data-at="${esc(shown)}"><input type="time" class="t-clock-input" value="${esc(shown)}" data-time data-day="${esc(dayId)}" data-idx="${idx}" data-title="${esc(item.title)}" data-default="${esc(at)}" aria-label="時間：${esc(item.title)}"></div>
+        <div class="t-clock${shown ? "" : " empty"}${ov ? " edited" : ""}" data-at="${esc(shown)}"><input type="text" inputmode="numeric" pattern="[0-9:]*" maxlength="5" placeholder="--:--" class="t-clock-input" value="${esc(shown)}" data-time data-day="${esc(dayId)}" data-idx="${idx}" data-title="${esc(item.title)}" data-default="${esc(at)}" aria-label="時間：${esc(item.title)}"></div>
         <div class="t-rail"><span class="t-dot">${icons[type] || icons.note}</span></div>
         <div class="t-card">
           <div class="t-time-row">
@@ -225,6 +225,23 @@
     const o = (state.timeOverrides || {})[timeOverrideKey(dayId, idx)];
     if (!o || o.title !== title) return "";
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(o.at || "") ? o.at : "";
+  };
+  /* "11:30" or "1130" (also "9:30") -> "HH:MM"; anything else -> "" */
+  const normalizeTime = (raw) => {
+    const text = String(raw || "").trim();
+    if (/^([01]\d|2[0-3]):[0-5]\d$/.test(text)) return text;
+    const digits = text.replace(/\D/g, "");
+    if (digits.length === 4) {
+      const hh = digits.slice(0, 2);
+      const mm = digits.slice(2);
+      if (+hh <= 23 && +mm <= 59) return `${hh}:${mm}`;
+    }
+    if (digits.length === 3) {
+      const hh = `0${digits[0]}`;
+      const mm = digits.slice(1);
+      if (+mm <= 59) return `${hh}:${mm}`;
+    }
+    return "";
   };
 
   const migrateOldChecklist = (trip) => {
@@ -843,12 +860,17 @@
         const idx = tinput.dataset.idx;
         const title = tinput.dataset.title || "";
         const def = (tinput.dataset.default || "").trim();
-        const val = (tinput.value || "").trim();
+        const prevShown = getTimeOverride(dayId, idx, title) || def;
+        const raw = (tinput.value || "").trim();
+        const val = raw === "" ? "" : normalizeTime(raw);
+        if (raw !== "" && val === "") { tinput.value = prevShown; return; }
+        if (val !== "" && val !== raw) tinput.value = val;
         state.timeOverrides = state.timeOverrides || {};
         const key = timeOverrideKey(dayId, idx);
         const hasOv = Boolean(val) && val !== def;
         if (hasOv) state.timeOverrides[key] = { at: val, title };
         else delete state.timeOverrides[key];
+        if (raw === "") tinput.value = def;
         saveState();
         const article = tinput.closest(".t-item");
         if (article) {

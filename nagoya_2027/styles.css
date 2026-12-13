@@ -253,8 +253,7 @@ main { touch-action: pan-y; }
   text-align: right; background: transparent; border: 0; padding: 0; margin: 0;
   -webkit-appearance: none; appearance: none;
 }
-.t-clock-input::-webkit-calendar-picker-indicator { display: none; }
-.t-clock-input::-webkit-inner-spin-button { display: none; }
+.t-clock-input::placeholder { color: #A59C95; }
 .t-clock.edited .t-clock-input { color: var(--coral); font-weight: 700; }
 .t-reset {
   font-size: 12px; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px;
