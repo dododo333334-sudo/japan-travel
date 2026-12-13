@@ -797,7 +797,7 @@ window.TRIP = {
       to: "上高地",
       mode: "巴士",
       line: "高山巴士（經平湯轉乘）",
-      steps: ["07:00 從高山出發，往平湯溫泉", "08:30 在平湯轉乘往上高地的巴士"]
+      steps: ["先到高山濃飛巴士中心窗口買套票（2日券、大人2枚），給售票員看下面這句", "『上高地・奥飛騨まるごとバリューきっぷの2日券を、大人2枚ください。』（唸法：Kamikōchi Okuhida marugoto baryū kippu no futsuka-ken o, otona ni-mai kudasai）", "07:00 從高山出發，往平湯溫泉", "08:30 在平湯轉乘往上高地的巴士"]
     },
     {
       id: "d3-kamikochi-takayama",
