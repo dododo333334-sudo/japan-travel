@@ -216,6 +216,25 @@ window.TRIP = {
           maps: "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E7%89%9B%E5%87%A6%E5%8A%A9%E6%98%A5%20%E9%AB%98%E5%B1%B1"
         },
         {
+          type: "food",
+          at: "",
+          time: "下午",
+          title: "六拾番（A5飛驒牛串燒）",
+          ratings: ["Tabelog 3.45（111則）"],
+          hours: "10:00–16:00，週三休",
+          body: ["A5飛驒牛串燒 ¥600／本、特上厚切 ¥1,000／本，飛驒牛とろ煮 ¥900", "外帶專門店，沒有內用座位", "16:00 就打烊，要在去飛驒之里之前先買"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E6%8B%BE%E7%95%AA%20%E9%AB%98%E5%B1%B1"
+        },
+        {
+          type: "spot",
+          at: "",
+          time: "下午",
+          title: "舩坂酒造店（清酒試飲）",
+          hours: "8:30–18:00",
+          body: ["200 年老酒造，自助試飲機 15 種以上，買代幣投幣試飲", "試飲用的小酒杯可以帶回家", "代表銘柄 深山菊、大吟醸四ッ星，可刷卡"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E8%88%A9%E5%9D%82%E9%85%92%E9%80%A0%E5%BA%97%20%E9%AB%98%E5%B1%B1"
+        },
+        {
           type: "spot",
           at: "",
           time: "下午",
