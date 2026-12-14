@@ -238,6 +238,15 @@ window.TRIP = {
           type: "spot",
           at: "",
           time: "下午",
+          title: "大のや醸造（味噌・醬油老舖）",
+          hours: "8:30–18:00，元旦休",
+          body: ["250 年老舖，店內免費試喝味噌湯", "招牌赤味噌、糀味噌、四年醬油，買伴手禮順便逛", "只收現金"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E3%81%AE%E3%82%84%E9%86%B8%E9%80%A0%20%E9%AB%98%E5%B1%B1"
+        },
+        {
+          type: "spot",
+          at: "",
+          time: "下午",
           title: "飛驒之里",
           ratings: ["Google 4.5（7,328則）"],
           hours: "8:30–17:00",
