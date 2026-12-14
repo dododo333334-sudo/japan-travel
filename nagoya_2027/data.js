@@ -19,7 +19,7 @@
  */
 window.TRIP = {
   title: "名古屋・飛驒・上高地秋日漫旅",
-  subtitle: "六天五夜（10月底，Adam＋女友）",
+  subtitle: "六天五夜（10月底，4人）",
   compiledAt: "2026-12-05",
   status: "已定案",
   metaLine: "中部國際機場進出｜餐廳以 Tabelog 為主、Google 為輔",
@@ -80,32 +80,27 @@ window.TRIP = {
       rating: "Booking.com 8.5（1,531則）",
       address: "名古屋市中村區名驛4-4-15",
       access: "名鐵名古屋站步行約3分鐘、JR名古屋站約6–7分鐘",
-      note: "雙人房1晚 NT$1,937，含稅；免費取消到10/19前",
+      note: "2間雙人房1晚 NT$3,892，含稅；免費取消到10/19前",
       flags: [],
       maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi",
-      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=2&no_rooms=1" }]
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=4&no_rooms=2&group_children=0" }]
     },
     {
       days: "10/21（四）–10/22（五）",
       nights: "連住2晚",
-      name: "穂高荘 山の庵",
-      rating: "Booking.com 8.9（2,248則）",
-      address: "高山市初田町1-58",
-      access: "高山站、濃飛巴士站步行約5分鐘",
-      note: "高級間（私人浴室）2晚 NT$8,823，未含稅；免費取消到10/16前",
+      name: "Chisun Grand Takayama",
+      rating: "Booking.com 8.7（4,309則）",
+      address: "高山市花里町6-6",
+      access: "高山站、濃飛巴士站步行約2–3分鐘",
+      note: "家庭房50 m²（2張大床，4人住1間）2晚 NT$22,853，未含稅；免費取消到10/20前；只剩1間",
       flags: [],
-      maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5",
-      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/hotakaso-yamano-iori.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1" }],
+      maps: "https://www.google.com/maps/search/?api=1&query=Chisun+Grand+Takayama",
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/tisan-gurando-gao-shan.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=4&no_rooms=1&group_children=0" }],
       backups: [
         {
-          title: "Chisun Grand Takayama",
-          detail: "彈性方案2晚 NT$13,049，未含稅；車站、巴士站步行約2–3分鐘；標準雙人房18 m²",
-          booking: "https://www.booking.com/hotel/jp/tisan-gurando-gao-shan.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1"
-        },
-        {
           title: "EPH Takayama",
-          detail: "彈性方案2晚 NT$16,111，未含稅；車站、巴士站步行約2分鐘；雙床房22 m²",
-          booking: "https://www.booking.com/hotel/jp/eph-takayama.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1"
+          detail: "2間雙床房彈性2晚 NT$35,778，未含稅；車站、巴士站步行約2分鐘；雙床房22 m²；另有住宿稅現場另付",
+          booking: "https://www.booking.com/hotel/jp/eph-takayama.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=4&no_rooms=2&group_children=0"
         }
       ]
     },
@@ -119,17 +114,17 @@ window.TRIP = {
       note: "三人房（私人浴室＋浴缸）2晚 NT$6,298，含稅含早餐；免費取消到10/22前",
       flags: [],
       maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya",
-      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1" }],
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
       backups: [
         {
           title: "ibis Styles Nagoya",
-          detail: "彈性方案2晚 NT$10,524，含稅；私人衛浴僅淋浴、不含早餐；名鐵站步行約7分鐘",
-          booking: "https://www.booking.com/hotel/jp/ibis-styles-nagoya.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1"
+          detail: "2間標準雙人房彈性2晚 NT$21,150，含稅；私人衛浴僅淋浴、不含早餐；名鐵站步行約7分鐘",
+          booking: "https://www.booking.com/hotel/jp/ibis-styles-nagoya.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0"
         },
         {
           title: "Comfort Hotel Era 名古屋名駅南",
-          detail: "最便宜2晚 NT$5,578，含稅；私人衛浴有浴缸、不含早餐；免費取消到10/21前；名鐵站步行約7分鐘",
-          booking: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1"
+          detail: "2間標準雙人房彈性2晚 NT$12,386，含稅；私人衛浴有浴缸、不含早餐；免費取消到10/21前；名鐵站步行約7分鐘",
+          booking: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0"
         }
       ]
     }
@@ -157,7 +152,7 @@ window.TRIP = {
           ratings: ["Booking.com 8.5（1,531則）"],
           meta: ["名古屋市中村區名驛4-4-15", "名鐵名古屋站步行約3分鐘、JR名古屋站約6–7分鐘"],
           body: ["只住一晚，選便宜方便的"],
-          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=2&no_rooms=1" }],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sotetsu-fresa-inn-nagoya-eki-sakuradoriguchi.zh-tw.html?checkin=2027-10-20&checkout=2027-10-21&group_adults=4&no_rooms=2&group_children=0" }],
           maps: "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Nagoya+Sakuradoriguchi"
         },
         {
@@ -241,13 +236,13 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "穂高荘 山の庵",
+          title: "Chisun Grand Takayama",
           flags: [],
-          ratings: ["Booking.com 8.9（2,248則）"],
-          meta: ["高山市初田町1-58", "高山站、濃飛巴士站步行約5分鐘"],
-          body: ["連住2晚，高級間（私人浴室）"],
-          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/hotakaso-yamano-iori.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=2&no_rooms=1" }],
-          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
+          ratings: ["Booking.com 8.7（4,309則）"],
+          meta: ["高山市花里町6-6", "高山站、濃飛巴士站步行約2–3分鐘"],
+          body: ["連住2晚，家庭房50 m²（2張大床，4人住1間）"],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/tisan-gurando-gao-shan.zh-tw.html?checkin=2027-10-21&checkout=2027-10-23&group_adults=4&no_rooms=1&group_children=0" }],
+          maps: "https://www.google.com/maps/search/?api=1&query=Chisun+Grand+Takayama"
         }
       ]
     },
@@ -262,9 +257,9 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "出發",
-          title: "穂高荘 山の庵",
-          body: ["從飯店出發，走路約5分鐘到高山濃飛巴士站"],
-          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
+          title: "Chisun Grand Takayama",
+          body: ["從飯店出發，走路約2–3分鐘到高山濃飛巴士站"],
+          maps: "https://www.google.com/maps/search/?api=1&query=Chisun+Grand+Takayama"
         },
         {
           type: "spot",
@@ -308,7 +303,7 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "穂高荘 山の庵（第2晚）",
+          title: "Chisun Grand Takayama（第2晚）",
           flags: []
         }
       ]
@@ -324,9 +319,9 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "早上",
-          title: "穂高荘 山の庵",
+          title: "Chisun Grand Takayama",
           body: ["退房，行李寄高山站置物櫃"],
-          maps: "https://www.google.com/maps/search/?api=1&query=%E7%A9%82%E9%AB%98%E8%8D%98+%E5%B1%B1%E3%81%AE%E5%BA%B5"
+          maps: "https://www.google.com/maps/search/?api=1&query=Chisun+Grand+Takayama"
         },
         {
           type: "spot",
@@ -410,7 +405,7 @@ window.TRIP = {
           title: "SONO Moon 名古屋（連住2晚）",
           ratings: ["Booking.com 8.0（2,281則）"],
           meta: ["名古屋市中村區名驛4-22-21", "名古屋站步行約8分鐘、名鐵名古屋站約7分鐘"],
-          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=2&no_rooms=1" }],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
           maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
         }
       ]
@@ -672,7 +667,7 @@ window.TRIP = {
           alt: "售票機畫面，選擇單程車票和特別車票"
         },
         {
-          text: "選人數：大人 2 人，確認後按確定。",
+          text: "選人數：大人 4 人，確認後按確定。",
           img: "images/airport-to-nagoya/7-passengers.jpg",
           alt: "售票機選擇人數畫面"
         },
@@ -797,7 +792,7 @@ window.TRIP = {
       to: "上高地",
       mode: "巴士",
       line: "高山巴士（經平湯轉乘）",
-      steps: ["先到高山濃飛巴士中心窗口買套票（2日券、大人2枚），給售票員看下面這句", "『上高地・奥飛騨まるごとバリューきっぷの2日券を、大人2枚ください。』（唸法：Kamikōchi Okuhida marugoto baryū kippu no futsuka-ken o, otona ni-mai kudasai）", "07:00 從高山出發，往平湯溫泉", "08:30 在平湯轉乘往上高地的巴士"]
+      steps: ["先到高山濃飛巴士中心窗口買套票（2日券、大人4枚），給售票員看下面這句", "『上高地・奥飛騨まるごとバリューきっぷの2日券を、大人4枚ください。』（唸法：Kamikōchi Okuhida marugoto baryū kippu no futsuka-ken o, otona yon-mai kudasai）", "07:00 從高山出發，往平湯溫泉", "08:30 在平湯轉乘往上高地的巴士"]
     },
     {
       id: "d3-kamikochi-takayama",
@@ -961,6 +956,6 @@ window.TRIP = {
   checklist: [
     "虎航 IT268 去程 2027 年起飛時間（訂票時看官網）",
     "2027 年上高地巴士時刻表、新穗高纜車秋季營業時間",
-    "高山住宿：穂高荘 山の庵 高級間訂房（免費取消到10/16前）"
+    "高山住宿：Chisun Grand Takayama 家庭房訂房（免費取消到10/20前）"
   ]
 };
