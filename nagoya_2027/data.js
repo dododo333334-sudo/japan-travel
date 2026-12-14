@@ -107,24 +107,24 @@ window.TRIP = {
     {
       days: "10/23（六）–10/24（日）",
       nights: "連住2晚",
-      name: "SONO Moon 名古屋",
-      rating: "Booking.com 8.0（2,281則）",
-      address: "名古屋市中村區名驛4-22-21",
-      access: "名古屋站步行約8分鐘、名鐵名古屋站約7分鐘",
-      note: "三人房（私人浴室＋浴缸）2晚 NT$6,298，含稅含早餐；免費取消到10/22前",
+      name: "Comfort Hotel Era 名古屋名駅南",
+      rating: "Booking.com 8.5（2,295則）",
+      address: "名古屋市中村區名駅南1-14-16",
+      access: "名鐵名古屋站步行約7分鐘、JR名古屋站約8–10分鐘",
+      note: "2間標準雙人房彈性2晚 NT$12,386，含稅；私人衛浴有浴缸、不含早餐；免費取消到10/21前",
       flags: [],
-      maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya",
-      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
+      maps: "https://www.google.com/maps/search/?api=1&query=Comfort+Hotel+Era+Nagoya+Meiekiminami",
+      links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
       backups: [
+        {
+          title: "SONO Moon 名古屋",
+          detail: "2間高級三人房彈性含稅含早餐2晚 NT$14,043；免費取消到10/22前；名鐵站步行約7分鐘",
+          booking: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0"
+        },
         {
           title: "ibis Styles Nagoya",
           detail: "2間標準雙人房彈性2晚 NT$21,150，含稅；私人衛浴僅淋浴、不含早餐；名鐵站步行約7分鐘",
           booking: "https://www.booking.com/hotel/jp/ibis-styles-nagoya.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0"
-        },
-        {
-          title: "Comfort Hotel Era 名古屋名駅南",
-          detail: "2間標準雙人房彈性2晚 NT$12,386，含稅；私人衛浴有浴缸、不含早餐；免費取消到10/21前；名鐵站步行約7分鐘",
-          booking: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0"
         }
       ]
     }
@@ -402,11 +402,11 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "SONO Moon 名古屋（連住2晚）",
-          ratings: ["Booking.com 8.0（2,281則）"],
-          meta: ["名古屋市中村區名驛4-22-21", "名古屋站步行約8分鐘、名鐵名古屋站約7分鐘"],
-          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/sono-moon-nagoya1.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
-          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
+          title: "Comfort Hotel Era 名古屋名駅南（連住2晚）",
+          ratings: ["Booking.com 8.5（2,295則）"],
+          meta: ["名古屋市中村區名駅南1-14-16", "名鐵名古屋站步行約7分鐘、JR名古屋站約8–10分鐘"],
+          links: [{ label: "Booking.com", href: "https://www.booking.com/hotel/jp/comfort-nagoya-meiekiminami.zh-tw.html?checkin=2027-10-23&checkout=2027-10-25&group_adults=4&no_rooms=2&group_children=0" }],
+          maps: "https://www.google.com/maps/search/?api=1&query=Comfort+Hotel+Era+Nagoya+Meiekiminami"
         }
       ]
     },
@@ -421,9 +421,9 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "出發",
-          title: "SONO Moon 名古屋",
+          title: "Comfort Hotel Era 名古屋名駅南",
           body: ["從飯店出發"],
-          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
+          maps: "https://www.google.com/maps/search/?api=1&query=Comfort+Hotel+Era+Nagoya+Meiekiminami"
         },
         {
           type: "spot",
@@ -502,7 +502,7 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "住宿",
-          title: "SONO Moon 名古屋（第2晚）",
+          title: "Comfort Hotel Era 名古屋名駅南（第2晚）",
           body: []
         }
       ]
@@ -518,9 +518,9 @@ window.TRIP = {
           type: "hotel",
           at: "",
           time: "早上",
-          title: "SONO Moon 名古屋",
+          title: "Comfort Hotel Era 名古屋名駅南",
           body: ["退房，行李寄名古屋站"],
-          maps: "https://www.google.com/maps/search/?api=1&query=SONO+Moon+Nagoya"
+          maps: "https://www.google.com/maps/search/?api=1&query=Comfort+Hotel+Era+Nagoya+Meiekiminami"
         },
         {
           type: "shop",
