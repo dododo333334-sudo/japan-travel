@@ -207,6 +207,15 @@ window.TRIP = {
           }
         },
         {
+          type: "food",
+          at: "",
+          time: "下午",
+          title: "和牛処 助春（飛驒牛炸牛肉餅）",
+          hours: "10:00–17:00，週二休",
+          body: ["飛驒牛ミンチカツ ¥410／個，現點現炸", "只收現金", "老街散步順路吃，店內有 11 席可坐"],
+          maps: "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E7%89%9B%E5%87%A6%E5%8A%A9%E6%98%A5%20%E9%AB%98%E5%B1%B1"
+        },
+        {
           type: "spot",
           at: "",
           time: "下午",
