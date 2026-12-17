@@ -722,7 +722,7 @@
         showSection(b.dataset.sec, SECS.indexOf(b.dataset.sec) > SECS.indexOf(activeSec) ? -1 : 1);
       }
     });
-    $(".logo").addEventListener("click", (ev) => { ev.preventDefault(); showSection("flights", 1); });
+
 
     document.addEventListener("click", (ev) => {
       const zoomClose = ev.target.closest("[data-zoom-close]");
