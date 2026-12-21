@@ -7,7 +7,17 @@ const T = ctx.window.TRIP, errs = [], err = m => errs.push(m);
 const dayIds = T.days.map(d => d.id);
 const sum = (T.daySummary || []).map(d => d.id);
 if (sum.join() !== dayIds.join()) err(`daySummary ids [${sum}] != days ids [${dayIds}]`);
+const itemIds = new Set();
+const checkId = (id, where) => {
+  if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) err(`${where}: stable id required`);
+  else if (itemIds.has(id)) err(`${where}: duplicate id ${id}`);
+  itemIds.add(id);
+};
+T.checklist.forEach((item, i) => checkId(item.id, `checklist[${i}]`));
+T.packing.forEach(group => group.items.forEach((item, i) => checkId(item.id, `${group.group}[${i}]`)));
+Object.values(T.souvenirs).forEach(group => group.rows.forEach((item, i) => checkId(item.id, `${group.title}[${i}]`)));
 T.days.forEach(d => d.items.forEach((it, i) => {
+  checkId(it.id, `${d.id}.items[${i}]`);
   if (it.at !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(it.at || '')) err(`${d.id}.items[${i}] '${it.title}': at must be HH:MM or "" (got ${JSON.stringify(it.at)})`);
   const urls = [it.maps, ...((it.links || []).map(l => l.href))].filter(Boolean);
   urls.forEach(u => { try { new URL(u); } catch { err(`${d.id}.items[${i}]: bad url ${u}`); } });

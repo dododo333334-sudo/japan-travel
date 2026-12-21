@@ -4,9 +4,9 @@
   const esc = (v) => String(v ?? "")
     .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  const trip = window.TRIP;
+  if (!trip) return;
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const behavior = () => (reduced() ? "auto" : "smooth");
-  const NAV_H = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 60;
 
   const TYPE_LABEL = { spot: "景點", food: "餐廳", hotel: "住宿", transport: "交通", shop: "購物", note: "事項" };
 
@@ -34,8 +34,8 @@
 
   const HERO_SVG = `
   <svg class="hero-art" viewBox="0 0 400 210" role="img" aria-label="北阿爾卑斯山、河童橋、紅葉與合掌屋的手繪插畫">
-    <rect x="2.5" y="2.5" width="395" height="205" rx="28" fill="#F7FBFE" stroke="#3E3A39" stroke-width="3"/>
-    <clipPath id="hero-clip"><rect x="2.5" y="2.5" width="395" height="205" rx="28"/></clipPath>
+    <rect width="400" height="210" fill="#E2F0F7"/>
+    <clipPath id="hero-clip"><rect width="400" height="210"/></clipPath>
     <g clip-path="url(#hero-clip)" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
       <circle cx="332" cy="46" r="22" fill="#F6D27A" stroke="#3E3A39"/>
       <path d="M332 16v8M332 68v8M306 46h-8M366 46h-8M313 27l-5-5M351 65l5 5M351 27l5-5M313 65l-5 5"/>
@@ -110,27 +110,37 @@
   };
 
   /* ---------- timeline ---------- */
-  const itemHtml = (item, i, dayId, idx) => {
+  const itemHtml = (item, i) => {
     const type = item.type || "note";
     const typeLabel = TYPE_LABEL[type] || "";
     const label = item.time && item.time !== typeLabel ? item.time : "";
     const at = (item.at || "").trim();
-    const ov = getTimeOverride(dayId, idx, item.title);
+    const ov = isTime(state.times[item.id]) ? state.times[item.id] : "";
     const shown = ov || at;
     return `
       <article class="t-item" data-type="${esc(type)}" style="--i:${i}">
-        <div class="t-clock${shown ? "" : " empty"}${ov ? " edited" : ""}" data-at="${esc(shown)}"><input type="text" inputmode="numeric" pattern="[0-9:]*" maxlength="5" placeholder="--:--" class="t-clock-input" value="${esc(shown)}" data-time data-day="${esc(dayId)}" data-idx="${idx}" data-title="${esc(item.title)}" data-default="${esc(at)}" aria-label="時間：${esc(item.title)}"></div>
+        <div class="t-clock">
+          <button type="button" class="clock-btn${ov ? " edited" : ""}" data-edit-time aria-expanded="false"
+            aria-label="編輯時間：${esc(item.title)}，${esc(shown || "未設定")}">${esc(shown || "--:--")}</button>
+        </div>
         <div class="t-rail"><span class="t-dot">${icons[type] || icons.note}</span></div>
         <div class="t-card">
           <div class="t-time-row">
-            ${label ? `<p class="t-time">${esc(label)}</p>` : ""}
             <span class="type-tag">${esc(typeLabel)}</span>
-            ${ov ? `<button type="button" class="t-reset" data-time-reset="${esc(dayId)}:${idx}">恢復預設</button>` : ""}
           </div>
           <h3 class="t-title">${esc(item.title)}</h3>
+          ${label ? `<p class="t-time">${esc(label)}</p>` : ""}
           ${flagsHtml(item.flags)}
           ${factsHtml(item)}
           ${item.places ? `<div class="subplaces">${item.places.map(placeHtml).join("")}</div>` : ""}
+          <div class="time-editor" hidden>
+            <label for="time-${esc(item.id)}">時間</label>
+            <input id="time-${esc(item.id)}" data-time="${esc(item.id)}" data-default="${esc(at)}"
+              type="text" inputmode="numeric" maxlength="5" value="${esc(shown)}" placeholder="--:--"
+              aria-describedby="time-error-${esc(item.id)}">
+            <p id="time-error-${esc(item.id)}" class="field-error" aria-live="polite" hidden></p>
+          </div>
+          <button type="button" class="t-reset btn" data-time-reset ${ov ? "" : "hidden"}>恢復預設</button>
           ${actionsHtml(item.maps, item.links)}
           ${backupHtml(item.backup)}
         </div>
@@ -144,7 +154,7 @@
     return "train";
   };
   const transitIcon = (kind) => icons[kind] || icons.transport;
-  const routeText = (t) => [t.mode, t.line].map((x) => (x || "").trim()).filter(Boolean).join("／");
+
   const transitBtnHtml = (t, i) => {
     const kind = transitKind(t);
     const title = `${t.from} → ${t.to}`;
@@ -154,7 +164,6 @@
         <div class="t-rail"><span class="t-dot">${transitIcon(kind)}</span></div>
         <div class="t-transit-main">
           <button type="button" class="transit-btn" data-kind="${esc(kind)}" data-transit="${esc(t.id)}" aria-label="搭車方式：${esc(title)}">
-            <span class="tb-ico" aria-hidden="true">${transitIcon(kind)}</span>
             <span class="tb-label">${esc(title)}</span>
           </button>
         </div>
@@ -166,7 +175,7 @@
     const pushSegs = (arr) => (arr || []).forEach((t) => { out.push(transitBtnHtml(t, i++)); });
     pushSegs(segs["-1"]);
     day.items.forEach((item, idx) => {
-      out.push(itemHtml(item, i++, day.id, idx));
+      out.push(itemHtml(item, i++));
       pushSegs(segs[String(idx)]);
     });
     return out.join("");
@@ -184,84 +193,113 @@
   };
   const stepItemHtml = (s) => {
     const photo = s.img
-      ? `<button type="button" class="step-photo" data-zoom="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" decoding="async"></button>`
+      ? `<button type="button" class="step-photo" data-zoom="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" decoding="async" loading="lazy"></button>`
       : "";
     return `<li>${esc(s.text)}${photo}</li>`;
   };
   const transitPageHtml = (t) => {
     const title = `${t.from} → ${t.to}`;
-    const route = routeText(t);
+    const route = [t.mode, t.line].filter((value) => value?.trim());
+    const routeChips = route.length
+      ? `<div class="chip-row">${route.map((part) => `<span class="flag">${esc(part)}</span>`).join("")}</div>`
+      : '<p class="pending">待補</p>';
     const steps = (t.steps || []).map(stepModel).filter((s) => s.text || s.img);
     const stepsInner = steps.length
-      ? `<ol class="step-list">${steps.map(stepItemHtml).join("")}</ol>`
+      ? `<ol class="step-list${steps.some((step) => step.img) ? " with-photos" : ""}">${steps.map(stepItemHtml).join("")}</ol>`
       : `<p class="pending">待補</p>`;
     return `
       <header class="transit-head">
-        <button type="button" class="transit-back" data-transit-close>
-          ${icons.back}<span>返回</span>
+        <button type="button" class="transit-back icon-btn" data-transit-close aria-label="返回行程">
+          ${icons.back}
         </button>
         <div>
-          <p class="transit-kicker">搭車方式</p>
           <h2 id="transit-heading">${esc(title)}</h2>
+          <p class="transit-kicker">#transit/${esc(t.id)}</p>
         </div>
       </header>
       <div class="transit-body">
-        ${fieldHtml("交通工具／路線", `<p>${route ? esc(route) : '<span class="pending">待補</span>'}</p>`)}
+        ${fieldHtml("交通工具／路線", routeChips)}
         ${(t.links || []).length ? fieldHtml("購票", `<div class="actions">${linksHtml(t.links)}</div>`) : ""}
         ${fieldHtml("步驟", stepsInner)}
       </div>`;
   };
 
-  /* ---------- state (localStorage) ---------- */
-  const KEY = "japan-travel-v3";
-  let state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { state = {}; }
-  const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } };
-  const isOn = (list, id) => Boolean(state[list] && state[list][id]);
-
-  /* ---------- timeline time overrides (user-edited, survives pushes) ---------- */
-  const timeOverrideKey = (dayId, idx) => `${dayId}:${idx}`;
-  const getTimeOverride = (dayId, idx, title) => {
-    const o = (state.timeOverrides || {})[timeOverrideKey(dayId, idx)];
-    if (!o || o.title !== title) return "";
-    return /^([01]\d|2[0-3]):[0-5]\d$/.test(o.at || "") ? o.at : "";
+  /* ---------- trip storage ---------- */
+  const KEY = `japan-travel:${trip.id}:v4`;
+  const LEDGER_RATE_DEFAULT = 0.21;
+  const hasLedger = Boolean($("#ledger-root"));
+  let entryCounter = 0;
+  const nextEntryId = (entries) => {
+    const unique = globalThis.crypto?.randomUUID?.();
+    if (unique) return unique;
+    let id;
+    do { id = `entry-${++entryCounter}`; } while (entries.some((entry) => entry.id === id));
+    return id;
   };
-  /* "11:30" or "1130" (also "9:30") -> "HH:MM"; anything else -> "" */
+  const storageNotice = document.createElement("aside");
+  storageNotice.className = "storage-notice";
+  storageNotice.hidden = true;
+  storageNotice.innerHTML = '<span role="status">這次變更無法儲存在此瀏覽器</span><button type="button" class="icon-btn" aria-label="關閉儲存提醒">×</button>';
+  $("#main").before(storageNotice);
+  $("button", storageNotice).onclick = () => { storageNotice.hidden = true; };
+  const readStorage = (key) => {
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch { return null; }
+  };
+  const saveState = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch { storageNotice.hidden = false; }
+  };
+  const isTime = (value) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || "");
+  const migrateState = () => {
+    const old = readStorage("japan-travel-v3") || {};
+    const oldChecklist = readStorage("japan-travel-checklist-v1") || [];
+    const times = {};
+    const checks = {};
+    for (const day of trip.days) {
+      day.items.forEach((item, index) => {
+        const entry = old.timeOverrides?.[`${day.id}:${index}`];
+        if (entry?.title === item.title && isTime(entry.at)) times[item.id] = entry.at;
+      });
+    }
+    trip.checklist.forEach(({ id, text }, index) => {
+      if (old.checklist?.[text] || (!old.checklist && oldChecklist[index])) checks[id] = true;
+    });
+    trip.packing.flatMap((group) => group.items).forEach(({ id, text }) => {
+      if (old.packing?.[text]) checks[id] = true;
+    });
+    Object.values(trip.souvenirs).flatMap((block) => block.rows).forEach(({ id, cells }) => {
+      if (old.souvenirs?.[cells[0]]) checks[id] = true;
+    });
+    const legacyLedger = hasLedger ? old.ledger : null;
+    const rate = legacyLedger?.rate > 0 ? legacyLedger.rate : LEDGER_RATE_DEFAULT;
+    const entries = Array.isArray(legacyLedger?.entries)
+      ? legacyLedger.entries.map((entry, index) => ({ ...entry, id: `legacy-${index + 1}` }))
+      : [];
+    return { times, checks, ledger: { rate, entries } };
+  };
+  const stored = readStorage(KEY);
+  const state = stored?.times && stored?.checks && Array.isArray(stored?.ledger?.entries)
+    ? stored : migrateState();
+  if (state !== stored) saveState();
+
+  /* "11:30", "1130" or "9:30" -> "HH:MM". */
   const normalizeTime = (raw) => {
-    const text = String(raw || "").trim();
-    if (/^([01]\d|2[0-3]):[0-5]\d$/.test(text)) return text;
-    const digits = text.replace(/\D/g, "");
-    if (digits.length === 4) {
-      const hh = digits.slice(0, 2);
-      const mm = digits.slice(2);
-      if (+hh <= 23 && +mm <= 59) return `${hh}:${mm}`;
-    }
-    if (digits.length === 3) {
-      const hh = `0${digits[0]}`;
-      const mm = digits.slice(1);
-      if (+mm <= 59) return `${hh}:${mm}`;
-    }
-    return "";
-  };
-
-  const migrateOldChecklist = (trip) => {
-    if (state.checklist) return;
-    state.checklist = {};
-    try {
-      const old = JSON.parse(localStorage.getItem("japan-travel-checklist-v1") || "[]");
-      trip.checklist.forEach((t, i) => { if (old[i]) state.checklist[t] = true; });
-    } catch { /* ignore */ }
+    const text = raw.trim();
+    if (!/^\d{3,4}$|^\d{1,2}:\d{2}$/.test(text)) return "";
+    const digits = text.replace(":", "").padStart(4, "0");
+    const value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
+    return isTime(value) ? value : "";
   };
 
   /* ---------- check lists ---------- */
   const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" pathLength="1"/></svg>';
-  const rowHtml = (list, id, main, sub = "") => `
+  const rowHtml = (id, main, sub = "") => `
     <li>
-      <label class="check-row">
-        <input type="checkbox" data-list="${list}" data-id="${esc(id)}" ${isOn(list, id) ? "checked" : ""}>
+      <button type="button" class="check-row" role="checkbox" data-id="${esc(id)}" aria-checked="${Boolean(state.checks[id])}">
         <span class="box">${CHECK_SVG}</span>
         <span class="check-body"><span class="check-text">${esc(main)}</span>${sub}</span>
-      </label>
+      </button>
     </li>`;
   const listCard = (list, title, rows, extra = "") => `
     <section class="card list-card" data-list-card="${list}">
@@ -274,9 +312,16 @@
     </section>`;
 
   const updateProg = (card, animate = false) => {
-    const boxes = $$("input[type='checkbox']", card);
-    const n = boxes.filter((b) => b.checked).length;
+    const overall = card.dataset.listCard === "all";
+    const boxes = $$('[role="checkbox"]', overall ? $("#prep") : card);
+    const n = boxes.filter((b) => b.getAttribute("aria-checked") === "true").length;
     const total = boxes.length;
+    if (overall) {
+      $("progress", card).max = total || 1;
+      $("progress", card).value = n;
+      $(".prog-text", card).textContent = `${n} / ${total}`;
+      return;
+    }
     const prog = $(".prog", card);
     const text = $(".prog-text", prog);
     const done = total > 0 && n === total;
@@ -308,26 +353,13 @@
   };
 
   /* ---------- flights section ---------- */
-  const PASSES = [
-    {
-      headLeft: "5/6（三）去程", headRight: "CI166",
-      dep: "登機 06:30", arr: "—", duration: "中華航空", from: "高雄小港", to: "關西機場",
-      flags: [],
-      lines: ["PDF 僅提供登機時間，未提供出發／抵達時間"]
-    },
-    {
-      headLeft: "5/11（一）回程", headRight: "CI167",
-      dep: "登機 11:30", arr: "—", duration: "中華航空", from: "關西機場", to: "高雄小港",
-      flags: [],
-      lines: ["PDF 僅提供登機時間，未提供出發／抵達時間"]
-    }
-  ];
+
   const passHtml = (p) => `
     <article class="pass">
       <div class="pass-head"><span>${esc(p.headLeft)}</span><span>${esc(p.headRight)}</span></div>
       <div class="pass-body">
         <div class="pass-times">
-          <div class="pass-time">${esc(p.dep)}</div>
+          <div class="pass-time${p.dep.startsWith("登機") ? " boarding" : ""}">${esc(p.dep)}</div>
           <div class="pass-mid"><div class="pass-dots"></div><div class="pass-dur">${esc(p.duration)}</div></div>
           <div class="pass-time to">${esc(p.arr)}</div>
         </div>
@@ -342,7 +374,7 @@
   const daysUntil = () => {
     const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     const today = new Date(`${ymd}T00:00:00+08:00`);
-    const dest = new Date("2026-05-06T00:00:00+08:00");
+    const dest = new Date(`${trip.startDate}T00:00:00+08:00`);
     return Math.round((dest - today) / 86400000);
   };
   const countdownHtml = (n) => {
@@ -350,7 +382,7 @@
       const digits = String(n).split("").map((d, i) => `<span class="dg" style="--i:${i}">${d}</span>`).join("");
       return `<span class="cd-label">出發倒數</span><span class="cd-num" aria-hidden="true">${digits}</span><span class="cd-unit">天</span>`;
     }
-    return `<span class="cd-label">${n === 0 ? "今天出發" : "已完成"}</span>`;
+    return `<span class="cd-label">${n === 0 ? "今天出發" : trip.completedLabel}</span>`;
   };
   const renderCountdown = () => {
     const el = $("#countdown");
@@ -358,7 +390,7 @@
     const n = daysUntil();
     if (el.dataset.n === String(n)) return;
     el.dataset.n = String(n);
-    el.setAttribute("aria-label", n > 0 ? `出發倒數 ${n} 天` : (n === 0 ? "今天出發" : "已完成"));
+    el.setAttribute("aria-label", n > 0 ? `出發倒數 ${n} 天` : (n === 0 ? "今天出發" : trip.completedLabel));
     el.innerHTML = countdownHtml(n);
   };
 
@@ -366,12 +398,11 @@
     root.innerHTML = `
       <div class="cover">
         ${HERO_SVG}
-        <h1 class="cover-title">關西・京阪初夏物語<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
-        <p class="cover-dates">2026/05/06（三）～05/11（一）</p>
-        <button type="button" class="countdown" id="countdown" data-n=""></button>
+        <h1 class="cover-title">${esc(trip.title)}<span class="cover-nights"><b>6</b> 天 <b>5</b> 夜</span></h1>
+        <p class="cover-dates">${esc(trip.dateRange)}</p>
       </div>
       <div class="section-head"><span class="ico" aria-hidden="true">${icons.plane}</span><h2>航班</h2></div>
-      <div class="passes" data-stagger>${PASSES.map(passHtml).join("")}</div>
+      <div class="passes" data-stagger>${trip.passCards.map(passHtml).join("")}</div>
       <div class="section-head"><span class="ico yellow" aria-hidden="true">${icons.ticket}</span><h2>交通票券</h2></div>
       <div class="grid grid-2" data-stagger>
         ${trip.tickets.map((t) => `
@@ -407,11 +438,10 @@
   /* ---------- itinerary section ---------- */
   const renderOverview = (root, trip) => {
     root.innerHTML = `
-      <div class="section-head"><span class="ico yellow" aria-hidden="true">${icons.map}</span><h2>行程總覽</h2></div>
       <div class="ov-grid" data-stagger role="tablist" aria-label="每日行程">
         ${trip.daySummary.map((d, i) => `
-          <button class="ov-card" type="button" role="tab" data-go="${esc(d.id)}" aria-controls="day-${esc(d.id)}" aria-selected="${i === 0 ? "true" : "false"}">
-            <span class="ov-day">${esc(d.label)}</span>
+          <button class="ov-card" type="button" role="tab" id="tab-${d.id}" tabindex="${i === 0 ? 0 : -1}" data-go="${esc(d.id)}" aria-controls="day-${esc(d.id)}" aria-selected="${i === 0 ? "true" : "false"}">
+            <span class="ov-day">D${i + 1} <time>${esc(d.label.split("（")[0])}</time></span>
             <span class="ov-place">${esc(d.place)}</span>
           </button>`).join("")}
       </div>`;
@@ -430,65 +460,239 @@
     const byDay = transitIndex(trip);
     root.innerHTML = `
       ${trip.days.map((day, i) => `
-        <div class="day-block" id="day-${esc(day.id)}" ${i === 0 ? "" : "hidden"}>
+        <div class="day-block" role="tabpanel" aria-labelledby="tab-${day.id}" id="day-${esc(day.id)}" ${i === 0 ? "" : "hidden"}>
           <div class="day-head">
             <h2>${esc(day.label)}</h2>
-            <p>${esc(day.title)}</p>
-            ${day.weather ? `<p class="day-weather">天氣：${esc(day.weather)}</p>` : ""}
+            <div class="day-meta"><p>${esc(day.title)}</p>
+            ${day.weather ? `<p class="day-weather">天氣：${esc(day.weather)}</p>` : ""}</div>
           </div>
           <div class="timeline">${timelineHtml(day, byDay[day.id] || {})}</div>
         </div>`).join("")}
-      <p class="weather-note">本行程為 2026 年 5 月已完成之行程，天氣未記錄。</p>
+      <p class="weather-note">${esc(trip.weatherNote)}</p>
       <p class="weather-note">時間軸左邊的時間點一下可以直接改，改過的會存在這支手機裡，網頁更新也不會不見。</p>`;
   };
 
   /* ---------- prep section ---------- */
   const renderPrep = (root, trip) => {
-    const checklistRows = trip.checklist.map((t) => rowHtml("checklist", t, t)).join("");
+    const checklistRows = trip.checklist.map(({ id, text }) => rowHtml(id, text)).join("");
     const packingCards = trip.packing.map((g) =>
-      listCard("packing", g.group, g.items.map((t) => rowHtml("packing", t, t)).join(""))).join("");
+      listCard("packing", g.group, g.items.map(({ id, text }) => rowHtml(id, text)).join(""))).join("");
     const souvCard = (block) => {
       const cols = block.columns;
-      const rows = block.rows.map((row) => {
+      const rows = block.rows.map(({ id, cells: row }) => {
         const sub = `<span class="minis">${row.slice(1).map((cell, i) =>
           `<span class="mini"><i>${esc(cols[i + 1] || "")}</i>${esc(cell)}</span>`).join("")}</span>`;
-        return rowHtml("souvenirs", row[0], row[0], sub);
+        return rowHtml(id, row[0], sub);
       }).join("");
       const extra = `${(block.notes || []).map((n) => `<p class="warn-note">${esc(n)}</p>`).join("")}${block.source
         ? `<p class="source">${esc(block.source.label)}：<a href="${esc(block.source.href)}" target="_blank" rel="noopener noreferrer">${esc(block.source.href)}</a></p>` : ""}`;
       return listCard("souvenirs", block.title, rows, extra);
     };
     root.innerHTML = `
+      <div class="card prep-progress" data-list-card="all">
+        <strong>準備進度</strong>
+        <span class="prog-text" aria-live="polite"></span>
+        <progress aria-label="準備進度"></progress>
+      </div>
       <div class="section-head"><span class="ico green" aria-hidden="true">${icons.list}</span><h2>出發前再確認</h2></div>
       <div data-stagger>${listCard("checklist", "", checklistRows)}</div>
       <div class="section-head"><span class="ico" aria-hidden="true">${icons.bag}</span><h2>行李整理</h2></div>
       <div class="grid grid-2" data-stagger>${packingCards}</div>
       <div class="section-head"><span class="ico coral" aria-hidden="true">${icons.gift}</span><h2>伴手禮</h2></div>
-      <div class="grid grid-2" data-stagger>${souvCard(trip.souvenirs.kyoto)}${souvCard(trip.souvenirs.osaka)}</div>
+      <div class="grid grid-2" data-stagger>${Object.values(trip.souvenirs).map(souvCard).join("")}</div>
       <p class="end-mark" aria-hidden="true">おつかれさま</p>`;
   };
 
-  /* ---------- sections: one visible at a time, swipe to switch ---------- */
-  const SECS = ["flights", "itinerary", "prep"];
-  let activeSec = "flights";
-
-  const movePill = () => {
-    const track = $(".nav-track");
-    const pill = $(".nav-pill", track);
-    const btn = $(`button[data-sec='${activeSec}']`, track);
-    if (!btn) return;
-    pill.style.width = `${btn.offsetWidth}px`;
-    pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+  /* ---------- ledger section ---------- */
+  const LEDGER_CATS = ["交通", "住宿", "餐飲", "門票", "購物", "其他"];
+  const fmtJPY = (n) => `¥${Math.round(n).toLocaleString("ja-JP")}`;
+  const fmtTWD = (n) => `NT$${Math.round(n).toLocaleString("zh-TW")}`;
+  const ledgerDefaultDate = () => {
+    const now = new Date();
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    return iso >= trip.startDate && iso <= trip.endDate ? iso : trip.startDate;
   };
+  const renderLedger = (root, { rateOnly = false } = {}) => {
+    const ledger = state.ledger;
+    const entries = [...ledger.entries].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const rate = ledger.rate;
+    const total = entries.reduce((sum, e) => sum + e.jpy, 0);
+    const adam = entries.filter((e) => e.payer === "Adam").reduce((sum, e) => sum + e.jpy, 0);
+    const gf = total - adam;
+    const diff = adam - total / 2;
+    let settle;
+    if (!entries.length) settle = "還沒有記帳，先加一筆吧。";
+    else if (Math.abs(diff) < 1) settle = "兩人剛好平分，不用再算了。";
+    else if (diff > 0) settle = `女友再給 Adam ${fmtJPY(diff)}（約 ${fmtTWD(diff * rate)}）就平分了。`;
+    else settle = `Adam 再給女友 ${fmtJPY(-diff)}（約 ${fmtTWD(-diff * rate)}）就平分了。`;
+    const catLine = LEDGER_CATS.map((c) => {
+      const sum = entries.filter((e) => e.cat === c).reduce((s, e) => s + e.jpy, 0);
+      return sum ? `${c} ${fmtJPY(sum)}` : "";
+    }).filter(Boolean).join(" · ");
+    $("[data-ledger-summary]", root).innerHTML = `
+      <div class="ledger-stats">
+        <div class="ledger-stat"><div class="stat-label">總花費</div><div class="stat-jpy">${fmtJPY(total)}</div><div class="stat-twd">約 ${fmtTWD(total * rate)}</div></div>
+        <div class="ledger-stat"><div class="stat-label">Adam 付了</div><div class="stat-jpy">${fmtJPY(adam)}</div><div class="stat-twd">約 ${fmtTWD(adam * rate)}</div></div>
+        <div class="ledger-stat"><div class="stat-label">女友付了</div><div class="stat-jpy">${fmtJPY(gf)}</div><div class="stat-twd">約 ${fmtTWD(gf * rate)}</div></div>
+      </div>
+      <div class="card ledger-settle">${esc(settle)}${catLine ? `<div class="ledger-cats">${esc(catLine)}</div>` : ""}</div>
+    `;
+    if (rateOnly) {
+      $$(".ledger-row .twd", root).forEach((label, index) => {
+        label.textContent = `約 ${fmtTWD(entries[index].jpy * rate)}`;
+      });
+      return;
+    }
+    const rows = entries.map((e) => `
+      <li class="ledger-row">
+        <span class="ledger-date">${esc(e.date.slice(5).replace("-", "/"))}</span>
+        <span class="ledger-item"><span class="name">${esc(e.item)}</span><br><span class="cat">${esc(e.cat)}</span></span>
+        <span class="payer ${e.payer === "Adam" ? "payer-adam" : "payer-gf"}">${e.payer === "Adam" ? "Adam 付" : "女友付"}</span>
+        <span class="ledger-amt"><span class="jpy">${fmtJPY(e.jpy)}</span><br><span class="twd">約 ${fmtTWD(e.jpy * rate)}</span></span>
+        <button type="button" class="ledger-del icon-btn" data-ledger-del="${esc(e.id)}" aria-label="刪除 ${esc(e.item)}">×</button>
+      </li>`).join("");
+    $("[data-ledger-rows]", root).innerHTML = entries.length
+      ? `<ul class="ledger-list">${rows}</ul>`
+      : '<p class="ledger-empty">還沒有任何花費紀錄。</p>';
+  };
+
+  const initLedger = (root) => {
+    const ledger = state.ledger;
+    root.innerHTML = `
+      <div class="section-head"><span class="ico" aria-hidden="true">${icons.wallet}</span><h2>旅費記帳</h2></div>
+      <div data-ledger-summary></div>
+      <div class="card ledger-form-card">
+        <form class="ledger-form" id="ledger-form" novalidate>
+          <div class="row-2">
+            <div><label for="lg-date">日期</label><input id="lg-date" type="date" min="${trip.startDate}" max="${trip.endDate}" value="${ledgerDefaultDate()}" required></div>
+            <div><label for="lg-amt">金額（日圓）</label><input id="lg-amt" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 1200" required></div>
+          </div>
+          <div><label for="lg-item">項目</label><input id="lg-item" type="text" placeholder="例如 晚餐、車票、伴手禮" maxlength="40" required></div>
+          <div class="row-2">
+            <div><label for="lg-cat">分類</label><select id="lg-cat">${LEDGER_CATS.map((c) => `<option>${c}</option>`).join("")}</select></div>
+            <div><label for="lg-payer">誰付的</label><select id="lg-payer"><option>Adam</option><option>女友</option></select></div>
+          </div>
+          <button class="btn ledger-add" type="submit">＋ 記一筆</button>
+        </form>
+      </div>
+      <label class="ledger-rate">匯率：1 日圓 ＝ <input id="lg-rate" type="number" inputmode="decimal" min="0.01" step="0.01" value="${ledger.rate}"> 台幣</label>
+      <div data-ledger-rows></div>
+      <p class="source">記帳只存在這支手機的瀏覽器裡，換裝置或清除瀏覽資料會不見；匯率可以自己改，台幣金額是換算參考。</p>
+      <p class="end-mark" aria-hidden="true">おつかれさま</p>`;
+    const form = $("#ledger-form", root);
+    const date = $("#lg-date", form);
+    const amount = $("#lg-amt", form);
+    const item = $("#lg-item", form);
+    const cat = $("#lg-cat", form);
+    const payer = $("#lg-payer", form);
+    const errors = new Map([
+      [date, () => date.validity.valid ? "" : "請選擇旅程六天內的日期"],
+      [amount, () => amount.validity.valid ? "" : "請輸入大於 0 的整數日圓"],
+      [item, () => item.value.trim() ? "" : "請輸入項目名稱"]
+    ]);
+    const showError = (field, message) => {
+      const error = $(`#${field.id}-error`, form);
+      error.hidden = !message;
+      error.textContent = message;
+      if (message) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+    };
+    errors.forEach((errorFor, field) => {
+      const error = document.createElement("p");
+      error.id = `${field.id}-error`;
+      error.className = "field-error";
+      error.hidden = true;
+      error.setAttribute("aria-live", "polite");
+      field.after(error);
+      field.setAttribute("aria-describedby", error.id);
+      field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) showError(field, errorFor());
+      });
+    });
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      let firstInvalid;
+      errors.forEach((errorFor, field) => {
+        const error = errorFor();
+        showError(field, error);
+        if (error && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+      ledger.entries.push({
+        id: nextEntryId(ledger.entries), date: date.value, item: item.value.trim(),
+        jpy: Number(amount.value), cat: cat.value, payer: payer.value
+      });
+      saveState();
+      form.reset();
+      renderLedger(root);
+    });
+    $("#lg-rate", root).addEventListener("change", (ev) => {
+      const value = Number(ev.target.value);
+      if (value > 0 && Number.isFinite(value)) {
+        ledger.rate = value;
+        saveState();
+        renderLedger(root, { rateOnly: true });
+      } else {
+        ev.target.value = ledger.rate;
+      }
+    });
+    const toasts = document.createElement("div");
+    toasts.className = "ledger-toasts";
+    root.append(toasts);
+    root.addEventListener("click", (ev) => {
+      const button = ev.target.closest("[data-ledger-del]");
+      if (!button) return;
+      const index = ledger.entries.findIndex((entry) => entry.id === button.dataset.ledgerDel);
+      if (index < 0) return;
+      const buttons = $$("[data-ledger-del]", root);
+      const neighbor = (buttons[buttons.indexOf(button) + 1] || buttons[buttons.indexOf(button) - 1])?.dataset.ledgerDel;
+      const [entry] = ledger.entries.splice(index, 1);
+      saveState();
+      renderLedger(root);
+      const focusRow = (id) => {
+        const target = $$("[data-ledger-del]", root).find((btn) => btn.dataset.ledgerDel === id);
+        (target || $(".ledger-add", root)).focus({ preventScroll: true });
+      };
+      focusRow(neighbor);
+      const toast = document.createElement("div");
+      toast.className = "ledger-toast";
+      toast.innerHTML = '<span role="status"></span><button class="btn" type="button">復原</button>';
+      toasts.prepend(toast);
+      $("span", toast).textContent = `已刪除 ${entry.item}`;
+      const timer = setTimeout(() => {
+        if (toast.contains(document.activeElement)) focusRow(neighbor);
+        toast.remove();
+      }, 5000);
+      $("button", toast).onclick = () => {
+        clearTimeout(timer);
+        ledger.entries.splice(index, 0, entry);
+        saveState();
+        renderLedger(root);
+        toast.remove();
+        focusRow(entry.id);
+      };
+    });
+    renderLedger(root);
+  };
+
+  /* ---------- sections: one visible at a time, swipe to switch ---------- */
+  const SECS = ["flights", "itinerary", "prep", ...(hasLedger ? ["ledger"] : [])];
+  let activeSec = "flights";
+  let ledgerFocus = null;
+
   const setActive = (id) => {
-    if (id === activeSec) return;
     activeSec = id;
     const track = $(".nav-track");
     track.dataset.active = id;
-    $$("button[data-sec]", track).forEach((b) => b.setAttribute("aria-current", b.dataset.sec === id ? "true" : "false"));
-    const pill = $(".nav-pill", track);
-    if (!reduced()) { pill.classList.remove("squish"); void pill.offsetWidth; pill.classList.add("squish"); }
-    movePill();
+    const buttons = $$("button[data-sec]", track);
+    buttons.forEach((button) => {
+      if (button.dataset.sec === id) {
+        button.setAttribute("aria-current", "page");
+        $("#section-name").textContent = button.textContent;
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
   };
   /* dx < 0 means the user swiped left (moving forward): slide in from the right. */
   const showSection = (id, dx = 0, keepHash = false) => {
@@ -502,6 +706,10 @@
       el.classList.add(dx < 0 ? "slide-from-right" : "slide-from-left");
     }
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (next === "itinerary") showDay($(".ov-card[aria-selected=true]").dataset.go);
+    if (next === "ledger" && ledgerFocus && ledgerFocus.isConnected) {
+      ledgerFocus.focus({ preventScroll: true });
+    }
     if (!keepHash && history.replaceState) history.replaceState(null, "", `#${next}`);
     return next;
   };
@@ -514,6 +722,12 @@
     $$(".ov-card").forEach((c) => {
       const on = c.dataset.go === next;
       c.setAttribute("aria-selected", String(on));
+      c.tabIndex = on ? 0 : -1;
+      if (on) {
+        const strip = c.parentElement;
+        const left = c.offsetLeft - (strip.clientWidth - c.offsetWidth) / 2;
+        strip.scrollTo({ left, behavior: bump && !reduced() ? "smooth" : "instant" });
+      }
       if (on && bump && !reduced()) {
         c.classList.remove("bump");
         void c.offsetWidth;
@@ -522,15 +736,11 @@
     });
     return next;
   };
-  const goDay = (id, { force = false, bump = true, instant = false, keepScroll = false } = {}) => {
+  const goDay = (id, { force = false, bump = true, keepScroll = false } = {}) => {
     const fromOther = activeSec !== "itinerary";
     if (fromOther) showSection("itinerary", 0, true);
     const next = showDay(id, { bump });
-    const wrap = $("#days-root");
-    const target = wrap.getBoundingClientRect().top + window.scrollY - NAV_H();
-    if (!keepScroll && (force || window.scrollY > target)) {
-      window.scrollTo({ top: target, behavior: instant || fromOther ? "instant" : behavior() });
-    }
+    if (!keepScroll && (force || fromOther)) window.scrollTo({ top: 0, behavior: "instant" });
     if (history.replaceState) history.replaceState(null, "", `#${next}`);
   };
 
@@ -549,7 +759,10 @@
   const zoom = document.createElement("div");
   zoom.className = "zoom-overlay";
   zoom.hidden = true;
-  zoom.innerHTML = `<button type="button" class="zoom-backdrop" data-zoom-close aria-label="關閉大圖"></button><figure class="zoom-frame"><img class="zoom-img" alt="" data-zoom-close><button type="button" class="zoom-x" data-zoom-close>關閉</button></figure>`;
+  zoom.setAttribute("role", "dialog");
+  zoom.setAttribute("aria-modal", "true");
+  zoom.setAttribute("aria-label", "交通步驟大圖");
+  zoom.innerHTML = `<button type="button" class="zoom-backdrop" tabindex="-1" data-zoom-close aria-label="關閉大圖"></button><figure class="zoom-frame"><img class="zoom-img" alt="" data-zoom-close><button type="button" class="zoom-x" data-zoom-close>關閉</button></figure>`;
   document.body.appendChild(zoom);
   const zoomImg = zoom.querySelector(".zoom-img");
   let zoomOpen = false;
@@ -559,6 +772,7 @@
     if (!zoomOpen) return;
     zoom.hidden = true;
     zoomOpen = false;
+    overlay.inert = false;
     zoomImg.removeAttribute("src");
     const backTo = zoomFocus;
     zoomFocus = null;
@@ -572,16 +786,23 @@
     zoomImg.alt = alt || "";
     zoom.hidden = false;
     zoomOpen = true;
+    overlay.inert = true;
     const close = zoom.querySelector(".zoom-x");
     if (close) close.focus({ preventScroll: true });
   };
 
   const findTransit = (id) => (window.TRIP.transit || []).find((x) => x.id === id);
 
+  const setBackgroundInert = (inert) => {
+    $$(".skip, .topnav, .main-nav, .storage-notice, #main").forEach((element) => {
+      element.inert = inert;
+    });
+  };
   const hideTransit = () => {
     hideZoom();
     if (!transitOpen) return;
     overlay.hidden = true;
+    setBackgroundInert(false);
     document.body.classList.remove("transit-open");
     transitOpen = null;
     const backTo = transitFocus;
@@ -599,6 +820,9 @@
     showDay(seg.day, { bump: false });
     sheet.innerHTML = transitPageHtml(seg);
     overlay.hidden = false;
+    sheet.scrollTop = 0;
+    if (!transitFocus) transitFocus = $$("[data-transit]").find((button) => button.dataset.transit === id);
+    setBackgroundInert(true);
     document.body.classList.add("transit-open");
     transitOpen = id;
     if (!reduced()) {
@@ -611,9 +835,9 @@
     return true;
   };
 
-  const openTransit = (id) => {
+  const openTransit = (id, trigger) => {
     if (!findTransit(id)) return;
-    if (!transitFocus) transitFocus = document.activeElement;
+    transitFocus = trigger;
     transitReturnY = window.scrollY;
     if (location.hash === `#transit/${id}`) { showTransit(id); return; }
     history.pushState({ transit: true, id }, "", `#transit/${id}`);
@@ -650,20 +874,63 @@
     els.forEach((e) => io.observe(e));
   };
 
+  const commitTime = (input) => {
+    const article = input.closest(".t-item");
+    const button = $("[data-edit-time]", article);
+    const error = $(".field-error", article);
+    const raw = input.value.trim();
+    const value = raw ? normalizeTime(raw) : input.dataset.default;
+    if (raw && !value) {
+      input.setAttribute("aria-invalid", "true");
+      error.hidden = false;
+      error.textContent = "請輸入 3–4 位數時間，例如 937 或 09:37";
+      input.focus({ preventScroll: true });
+      return false;
+    }
+    input.removeAttribute("aria-invalid");
+    error.hidden = true;
+    error.textContent = "";
+    const id = input.dataset.time;
+    const changed = value !== input.dataset.default;
+    const before = state.times[id];
+    if (changed) state.times[id] = value;
+    else delete state.times[id];
+    if (before !== state.times[id]) saveState();
+    input.value = value;
+    button.textContent = value || "--:--";
+    const label = article.querySelector(".t-title").textContent;
+    button.setAttribute("aria-label", `編輯時間：${label}，${value || "未設定"}`);
+    button.classList.toggle("edited", changed);
+    button.setAttribute("aria-expanded", "false");
+    $("[data-time-reset]", article).hidden = !changed;
+    $(".time-editor", article).hidden = true;
+    return true;
+  };
+
   const boot = () => {
-    const trip = window.TRIP;
-    if (!trip) return;
-    migrateOldChecklist(trip);
     renderFlights($("#flights-root"), trip);
     renderOverview($("#overview-root"), trip);
     renderDays($("#days-root"), trip);
     renderPrep($("#prep-root"), trip);
+    if (hasLedger) {
+      const root = $("#ledger-root");
+      initLedger(root);
+      root.addEventListener("focusin", (ev) => {
+        if (ev.target.matches("input, select, .ledger-add")) ledgerFocus = ev.target;
+      });
+    }
+    const navIcons = { flights: icons.plane, itinerary: icons.map, prep: icons.list, ledger: icons.wallet };
+    $$("[data-sec]").forEach((button) => button.insertAdjacentHTML("afterbegin", navIcons[button.dataset.sec]));
     $$("[data-list-card]").forEach((c) => updateProg(c));
     initReveal();
+    $(".skip").addEventListener("click", (event) => {
+      event.preventDefault();
+      $("#main").focus();
+    });
 
-    /* ---------- swipe left/right: flights <-> day 1..6 <-> prep ---------- */
+    /* ---------- swipe left/right: flights <-> day 1..6 <-> prep <-> ledger ---------- */
     let swipeStart = null;
-    let suppressClick = false;
+    let suppressClick = 0;
     const trySwipe = (x, y) => {
       if (!swipeStart) return;
       const dx = x - swipeStart.x;
@@ -674,6 +941,8 @@
       let handled = false;
       if (activeSec === "flights" && dir > 0) { showSection("itinerary", dx); handled = true; }
       else if (activeSec === "prep" && dir < 0) { showSection("itinerary", dx); handled = true; }
+      else if (activeSec === "prep" && dir > 0 && hasLedger) { showSection("ledger", dx); handled = true; }
+      else if (activeSec === "ledger" && dir < 0) { showSection("prep", dx); handled = true; }
       else if (activeSec === "itinerary") {
         const cur = trip.days.findIndex((d) => {
           const b = document.getElementById(`day-${d.id}`);
@@ -689,7 +958,7 @@
       if (handled) suppressClick = Date.now();
     };
     document.addEventListener("touchstart", (ev) => {
-      if (ev.touches.length !== 1 || ev.target.closest("header, .transit-overlay, .zoom-overlay")) {
+      if (ev.touches.length !== 1 || ev.target.closest("header, nav, .ov-grid, input, select, .transit-overlay, .zoom-overlay")) {
         swipeStart = null;
         return;
       }
@@ -710,7 +979,7 @@
     document.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
     document.addEventListener("click", (ev) => {
       if (suppressClick && Date.now() - suppressClick < 350) {
-        suppressClick = false;
+        suppressClick = 0;
         ev.preventDefault();
         ev.stopPropagation();
       }
@@ -723,7 +992,6 @@
       }
     });
 
-
     document.addEventListener("click", (ev) => {
       const zoomClose = ev.target.closest("[data-zoom-close]");
       if (zoomClose) { hideZoom(); ev.preventDefault(); return; }
@@ -732,22 +1000,37 @@
       const closeBtn = ev.target.closest("[data-transit-close]");
       if (closeBtn) { requestCloseTransit(); return; }
       const tr = ev.target.closest("[data-transit]");
-      if (tr) { openTransit(tr.dataset.transit); ev.preventDefault(); return; }
+      if (tr) { openTransit(tr.dataset.transit, tr); ev.preventDefault(); return; }
       const go = ev.target.closest("[data-go]");
-      if (go) { { const n = showDay(go.dataset.go); if (history.replaceState) history.replaceState(null, "", `#${n}`); } return; }
-      const trs = ev.target.closest("[data-time-reset]");
-      if (trs) {
-        const key = trs.dataset.timeReset || "";
-        if (state.timeOverrides) delete state.timeOverrides[key];
+      if (go) { goDay(go.dataset.go); return; }
+      const edit = ev.target.closest("[data-edit-time]");
+      if (edit) {
+        const editor = $(".time-editor", edit.closest(".t-item"));
+        editor.hidden = false;
+        edit.setAttribute("aria-expanded", "true");
+        $("input", editor).focus();
+        $("input", editor).select();
+        return;
+      }
+      const reset = ev.target.closest("[data-time-reset]");
+      if (reset) {
+        const article = reset.closest(".t-item");
+        const input = $("[data-time]", article);
+        input.value = "";
+        commitTime(input);
+        $("[data-edit-time]", article).focus({ preventScroll: true });
+        return;
+      }
+      const check = ev.target.closest(".check-row");
+      if (check) {
+        const checked = check.getAttribute("aria-checked") === "false";
+        if (checked) state.checks[check.dataset.id] = true;
+        else delete state.checks[check.dataset.id];
+        check.setAttribute("aria-checked", String(checked));
         saveState();
-        const article = trs.closest(".t-item");
-        if (article) {
-          const input = article.querySelector("input[data-time]");
-          if (input) input.value = (input.dataset.default || "").trim();
-          const clock = article.querySelector(".t-clock");
-          if (clock) clock.classList.remove("edited");
-        }
-        trs.remove();
+        updateProg(check.closest("[data-list-card]"), true);
+        updateProg($(".prep-progress"));
+        if (checked) burst($(".box", check));
         return;
       }
       const cd = ev.target.closest("#countdown");
@@ -756,76 +1039,60 @@
       }
     });
 
-    document.addEventListener("change", (ev) => {
-      const tinput = ev.target.closest("input[data-time]");
-      if (tinput) {
-        const dayId = tinput.dataset.day;
-        const idx = tinput.dataset.idx;
-        const title = tinput.dataset.title || "";
-        const def = (tinput.dataset.default || "").trim();
-        const prevShown = getTimeOverride(dayId, idx, title) || def;
-        const raw = (tinput.value || "").trim();
-        const val = raw === "" ? "" : normalizeTime(raw);
-        if (raw !== "" && val === "") { tinput.value = prevShown; return; }
-        if (val !== "" && val !== raw) tinput.value = val;
-        state.timeOverrides = state.timeOverrides || {};
-        const key = timeOverrideKey(dayId, idx);
-        const hasOv = Boolean(val) && val !== def;
-        if (hasOv) state.timeOverrides[key] = { at: val, title };
-        else delete state.timeOverrides[key];
-        if (raw === "") tinput.value = def;
-        saveState();
-        const article = tinput.closest(".t-item");
-        if (article) {
-          const clock = article.querySelector(".t-clock");
-          if (clock) clock.classList.toggle("edited", hasOv);
-          const timeRow = article.querySelector(".t-time-row");
-          if (timeRow) {
-            let btn = timeRow.querySelector("[data-time-reset]");
-            if (hasOv && !btn) {
-              btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "t-reset";
-              btn.dataset.timeReset = `${dayId}:${idx}`;
-              btn.textContent = "恢復預設";
-              timeRow.appendChild(btn);
-            } else if (!hasOv && btn) btn.remove();
-          }
-        }
-        return;
-      }
-      const input = ev.target.closest("input[data-list]");
-      if (!input) return;
-      const { list, id } = input.dataset;
-      state[list] = state[list] || {};
-      if (input.checked) state[list][id] = true; else delete state[list][id];
-      saveState();
-      updateProg(input.closest("[data-list-card]"), true);
-      if (input.checked) burst($(".box", input.closest("label")));
+    document.addEventListener("focusout", (ev) => {
+      if (ev.target.matches("[data-time]")) commitTime(ev.target);
     });
 
-    window.addEventListener("resize", movePill);
     setInterval(renderCountdown, 60000);
 
     const applyHash = () => {
       const raw = (location.hash || "").slice(1);
+      if (raw === "main") return;
       if (raw.startsWith("transit/")) {
         const id = raw.slice("transit/".length);
         if (!showTransit(id)) {
           hideTransit();
-          if (/^d[1-6]$/.test(id)) goDay(id, { force: true, bump: false, instant: true });
+          if (/^d[1-6]$/.test(id)) goDay(id, { force: true, bump: false });
+          else showSection("flights");
         }
         return;
       }
       if (transitOpen) hideTransit();
       const retY = transitReturnY;
       transitReturnY = null;
-      if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, instant: true, keepScroll: retY !== null });
+      if (/^d[1-6]$/.test(raw)) goDay(raw, { force: true, bump: false, keepScroll: retY !== null });
       else if (SECS.includes(raw)) showSection(raw);
       else showSection("flights");
       if (retY !== null) window.scrollTo({ top: retY, behavior: "instant" });
     };
     document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Tab" && transitOpen) {
+        const dialog = zoomOpen ? zoom : sheet;
+        const controls = $$('button:not([tabindex="-1"]), a[href]', dialog);
+        const edge = ev.shiftKey ? controls[0] : controls.at(-1);
+        if (!dialog.contains(document.activeElement) || edge === document.activeElement) {
+          ev.preventDefault();
+          (ev.shiftKey ? controls.at(-1) : controls[0]).focus();
+        }
+        return;
+      }
+      const tab = ev.target.closest(".ov-card");
+      if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) {
+        ev.preventDefault();
+        const tabs = $$(".ov-card");
+        const index = tabs.indexOf(tab);
+        const next = ev.key === "Home" ? 0 : ev.key === "End" ? tabs.length - 1
+          : (index + (ev.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        goDay(tabs[next].dataset.go);
+        tabs[next].focus({ preventScroll: true });
+      }
+      if (ev.target.matches("[data-time]") && ["Escape", "Enter"].includes(ev.key)) {
+        ev.preventDefault();
+        const input = ev.target;
+        if (ev.key === "Escape") input.value = state.times[input.dataset.time] || input.dataset.default;
+        if (commitTime(input)) $("[data-edit-time]", input.closest(".t-item")).focus({ preventScroll: true });
+        return;
+      }
       if (ev.key === "Escape" && zoomOpen) {
         ev.preventDefault();
         hideZoom();
@@ -836,10 +1103,7 @@
         requestCloseTransit();
       }
     });
-    movePill();
-    const settle = () => { movePill(); applyHash(); };
-    requestAnimationFrame(settle);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+    requestAnimationFrame(applyHash);
     window.addEventListener("hashchange", applyHash);
     /* popstate 不另外接 applyHash：上一頁／下一頁只要 hash 有變就會觸發 hashchange，
        兩個都接會讓同一次返回跑兩次 applyHash，第二次會把交通卡返回時還原的位置又捲回日程頂端。 */

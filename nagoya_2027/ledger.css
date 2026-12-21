@@ -1,0 +1,59 @@
+/* —— 旅費記帳 —— */
+.ledger-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ledger-stat { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--r-card); padding: 12px 8px; text-align: center; }
+.ledger-stat .stat-label { font-size: 13px; letter-spacing: var(--ls-title); color: var(--ink); }
+.ledger-stat .stat-jpy { font-size: 17px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+.ledger-stat .stat-twd { font-size: var(--fs-sub); color: var(--soft); }
+.ledger-settle { margin-bottom: 12px; background: var(--yellow); font-size: 15px; }
+.ledger-cats { margin-top: 8px; font-size: var(--fs-sub); color: var(--ink); }
+.ledger-form-card { padding: 16px; margin-bottom: 12px; }
+.ledger-form { display: grid; gap: 12px; }
+.ledger-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ledger-form label { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--ink); margin-bottom: 4px; }
+.ledger-add { width: 100%; background: var(--green); }
+.ledger-rate { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sub); margin: 0 0 12px; }
+.ledger-rate input { width: 88px; text-align: center; }
+.ledger-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ledger-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) 44px; align-items: center; gap: var(--s1) var(--s2); background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 18px; padding: 10px 12px; }
+.ledger-date { font-size: var(--fs-sub); color: var(--soft); white-space: nowrap; }
+.ledger-item { min-width: 0; }
+.ledger-item .name { font-size: 15px; overflow-wrap: anywhere; }
+.ledger-item .cat { font-size: var(--fs-sub); color: var(--soft); }
+.payer { font-size: 12px; border: var(--bw) solid var(--ink); border-radius: var(--r-pill); padding: 1px 8px; white-space: nowrap; }
+.payer-adam { background: var(--yellow); }
+.payer-gf { background: var(--coral); }
+.ledger-amt { text-align: right; }
+.ledger-amt .jpy { font-weight: 700; }
+.ledger-amt .twd { font-size: var(--fs-sub); color: var(--soft); }
+.ledger-del:active { transform: scale(0.9); }
+.ledger-empty { text-align: center; color: var(--soft); padding: 18px 0 6px; }
+
+.ledger-form input, .ledger-form select { width: 100%; }
+.ledger-form .row-2 > div { min-width: 0; }
+.ledger-date { grid-column: 1; }
+.ledger-item { grid-column: 1; }
+.ledger-row .payer { grid-column: 2; grid-row: 1; justify-self: end; }
+.ledger-amt { grid-column: 2; grid-row: 2; overflow-wrap: anywhere; }
+.ledger-del { grid-column: 3; grid-row: 1 / 3; }
+.ledger-toasts {
+  position: fixed;
+  inset: auto var(--s4) calc(var(--tabh) + env(safe-area-inset-bottom) + var(--s3));
+  z-index: 65;
+  display: grid;
+  gap: var(--s2);
+  width: min(480px, calc(100% - 32px));
+  margin-inline: auto;
+  max-height: 36vh;
+  overflow: auto;
+}
+.ledger-toast {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--s3); min-height: 48px;
+  background: var(--ink); color: var(--paper);
+  border-radius: var(--r-ctrl); padding: var(--s1) var(--s2) var(--s1) var(--s3);
+}
+.ledger-toast span { overflow-wrap: anywhere; }
+.ledger-toast .btn { min-height: 44px; background: var(--yellow); flex-shrink: 0; }
+.ledger-toast .btn:focus-visible { outline-color: var(--paper); }
+@media (min-width: 720px) { .ledger-toasts { bottom: var(--s3); } }
+@media (prefers-reduced-motion: reduce) { .ledger-del:active { transform: none; } }

@@ -18,6 +18,26 @@
  * 之後只要把空欄位填上，頁面就會顯示，不必改 HTML。
  */
 window.TRIP = {
+  id: "nagoya_2027",
+  shortTitle: "名古屋・飛驒・上高地",
+  startDate: "2027-10-20",
+  endDate: "2027-10-25",
+  completedLabel: "已出發",
+  weatherNote: '天氣為歷年 10 月下旬平均，僅供穿衣參考；實際天氣請於出發前一週再查預報。',
+  passCards: [
+    {
+      headLeft: "10/20（三）去程", headRight: "IT268",
+      dep: "15:00", arr: "19:15", duration: "3h 15m", from: "高雄", to: "中部機場",
+      flags: ["未確認"],
+      lines: ["2026 夏季班表 15:00→19:15", "2027 年時間未確認，訂票時看官網"]
+    },
+    {
+      headLeft: "10/25（一）回程", headRight: "IT269",
+      dep: "20:05", arr: "22:30", duration: "3h 25m", from: "中部機場", to: "高雄",
+      flags: [],
+      lines: ["2027 夏季班表（3/29–10/30）20:05→22:30", "週一三六"]
+    }
+  ],
   title: "名古屋・飛驒・上高地秋日漫旅",
   subtitle: "六天五夜（10月底，4人）",
   compiledAt: "2026-12-05",
@@ -139,6 +159,7 @@ window.TRIP = {
       items: [
         {
           type: "transport",
+          id: "d1-i1",
           at: "19:00",
           time: "19:00 左右",
           title: "中部機場",
@@ -146,6 +167,7 @@ window.TRIP = {
         },
         {
           type: "hotel",
+          id: "d1-i2",
           at: "",
           time: "住宿",
           title: "相鐵 Fresa Inn 名古屋櫻通口",
@@ -157,6 +179,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d1-i3",
           at: "",
           time: "晚餐（看情況）",
           title: "名古屋めし食堂まるはち",
@@ -175,6 +198,7 @@ window.TRIP = {
       items: [
         {
           type: "hotel",
+          id: "d2-i1",
           at: "",
           time: "出發",
           title: "相鐵 Fresa Inn 名古屋櫻通口",
@@ -183,6 +207,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d2-i2",
           at: "10:45",
           time: "10:45–12:00",
           title: "高山陣屋",
@@ -193,6 +218,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d2-i3",
           at: "12:00",
           time: "12:00",
           title: "老街午餐 飛騨こって牛（飛驒牛握壽司）",
@@ -208,6 +234,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d2-i4",
           at: "",
           time: "下午",
           title: "和牛処 助春（飛驒牛炸牛肉餅）",
@@ -217,6 +244,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d2-i5",
           at: "",
           time: "下午",
           title: "六拾番（A5飛驒牛串燒）",
@@ -227,6 +255,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d2-i6",
           at: "",
           time: "下午",
           title: "舩坂酒造店（清酒試飲）",
@@ -236,6 +265,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d2-i7",
           at: "",
           time: "下午",
           title: "大のや醸造（味噌・醬油老舖）",
@@ -245,6 +275,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d2-i8",
           at: "",
           time: "下午",
           title: "飛驒之里",
@@ -255,6 +286,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d2-i9",
           at: "",
           time: "晚餐",
           title: "味藏天國（飛驒牛燒肉）",
@@ -271,6 +303,7 @@ window.TRIP = {
         },
         {
           type: "hotel",
+          id: "d2-i10",
           at: "",
           time: "住宿",
           title: "Chisun Grand Takayama",
@@ -292,6 +325,7 @@ window.TRIP = {
       items: [
         {
           type: "hotel",
+          id: "d3-i1",
           at: "",
           time: "出發",
           title: "Chisun Grand Takayama",
@@ -300,6 +334,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d3-i2",
           at: "",
           time: "上午",
           title: "大正池下車 → 沿河走到 河童橋",
@@ -308,6 +343,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d3-i3",
           at: "",
           time: "午餐",
           title: "五千尺キッチン",
@@ -317,6 +353,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d3-i4",
           at: "",
           time: "下午",
           title: "河童橋 → 明神池 來回",
@@ -324,6 +361,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d3-i5",
           at: "",
           time: "晚餐",
           title: "中華そば専門店 つづみそば（高山拉麵）",
@@ -338,6 +376,7 @@ window.TRIP = {
         },
         {
           type: "hotel",
+          id: "d3-i6",
           at: "",
           time: "住宿",
           title: "Chisun Grand Takayama（第2晚）",
@@ -354,6 +393,7 @@ window.TRIP = {
       items: [
         {
           type: "hotel",
+          id: "d4-i1",
           at: "",
           time: "早上",
           title: "Chisun Grand Takayama",
@@ -362,6 +402,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d4-i2",
           at: "08:00",
           time: "08:00–09:30",
           title: "宮川朝市",
@@ -372,6 +413,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d4-i3",
           at: "",
           time: "接著",
           title: "新穗高纜車",
@@ -383,6 +425,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d4-i4",
           at: "",
           time: "午餐",
           title: "しらかば平駅2F アルプスのパン屋さん",
@@ -394,6 +437,7 @@ window.TRIP = {
         },
         {
           type: "transport",
+          id: "d4-i5",
           at: "",
           time: "下午",
           title: "高山",
@@ -401,6 +445,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d4-i6",
           at: "",
           time: "晚餐（暫定）",
           title: "風来坊 エスカ店（手羽先元祖）",
@@ -417,6 +462,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d4-i7",
           at: "",
           time: "夜景",
           title: "榮",
@@ -437,6 +483,7 @@ window.TRIP = {
         },
         {
           type: "hotel",
+          id: "d4-i8",
           at: "",
           time: "住宿",
           title: "Comfort Hotel Era 名古屋名駅南（連住2晚）",
@@ -456,6 +503,7 @@ window.TRIP = {
       items: [
         {
           type: "hotel",
+          id: "d5-i1",
           at: "",
           time: "出發",
           title: "Comfort Hotel Era 名古屋名駅南",
@@ -464,6 +512,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d5-i2",
           at: "09:00",
           time: "09:00",
           title: "名古屋城",
@@ -474,6 +523,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d5-i3",
           at: "12:00",
           time: "12:00",
           title: "午餐 矢場とん 矢場町本店（味噌豬排）",
@@ -487,6 +537,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d5-i4",
           at: "13:30",
           time: "13:30",
           title: "大須觀音 → 大須商店街",
@@ -506,6 +557,7 @@ window.TRIP = {
         },
         {
           type: "spot",
+          id: "d5-i5",
           at: "",
           time: "接著",
           title: "熱田神宮",
@@ -516,6 +568,7 @@ window.TRIP = {
         },
         {
           type: "food",
+          id: "d5-i6",
           at: "",
           time: "16:00 前排隊",
           title: "晚餐 あつた蓬莱軒 本店（鰻魚飯三吃）",
@@ -530,6 +583,7 @@ window.TRIP = {
         },
         {
           type: "shop",
+          id: "d5-i7",
           at: "",
           time: "晚上",
           title: "自由購物（衣服、藥妝）",
@@ -537,6 +591,7 @@ window.TRIP = {
         },
         {
           type: "hotel",
+          id: "d5-i8",
           at: "",
           time: "住宿",
           title: "Comfort Hotel Era 名古屋名駅南（第2晚）",
@@ -553,6 +608,7 @@ window.TRIP = {
       items: [
         {
           type: "hotel",
+          id: "d6-i1",
           at: "",
           time: "早上",
           title: "Comfort Hotel Era 名古屋名駅南",
@@ -561,6 +617,7 @@ window.TRIP = {
         },
         {
           type: "shop",
+          id: "d6-i2",
           at: "",
           time: "上午",
           title: "伴手禮",
@@ -579,6 +636,7 @@ window.TRIP = {
         },
         {
           type: "note",
+          id: "d6-i3",
           at: "",
           time: "下午",
           title: "不排行程，在名古屋站慢慢逛、補買伴手禮",
@@ -586,6 +644,7 @@ window.TRIP = {
         },
         {
           type: "transport",
+          id: "d6-i4",
           at: "17:00",
           time: "17:00 左右",
           title: "中部機場",
@@ -599,10 +658,10 @@ window.TRIP = {
       title: "高山（10/23 宮川朝市／老街）",
       columns: ["品項", "價格", "保存", "哪裡買"],
       rows: [
-        ["さるぼぼ", "¥800–7,200（依大小）", "民藝品無期限", "朝市、飛騨物產館"],
-        ["赤かぶら漬（飛騨山味屋）", "¥626", "常溫約120天（浅漬需冷藏30天，不建議）", "朝市、物產館"],
-        ["豆板（打保屋）", "6片¥350～18片¥1,200", "120天", "飛騨物產館等"],
-        ["朴葉味噌", "看現場", "看包裝", "朝市"]
+        { id: "gift-1", cells: ["さるぼぼ", "¥800–7,200（依大小）", "民藝品無期限", "朝市、飛騨物產館"] },
+        { id: "gift-2", cells: ["赤かぶら漬（飛騨山味屋）", "¥626", "常溫約120天（浅漬需冷藏30天，不建議）", "朝市、物產館"] },
+        { id: "gift-3", cells: ["豆板（打保屋）", "6片¥350～18片¥1,200", "120天", "飛騨物產館等"] },
+        { id: "gift-4", cells: ["朴葉味噌", "看現場", "看包裝", "朝市"] }
       ],
       notes: ["飛驒牛時雨煮等肉製品不能帶回台灣。"]
     },
@@ -610,11 +669,11 @@ window.TRIP = {
       title: "名古屋（10/25 名古屋站）",
       columns: ["品項", "價格", "保存"],
       rows: [
-        ["ゆかり（坂角蝦仙貝）黃金罐10片", "¥918", "常溫60天"],
-        ["青柳ういろう ひとくち 5個", "¥518", "20天"],
-        ["赤福餅 8個", "¥900", "3天（10/25買）"],
-        ["ぴよりん", "—", "當天吃"],
-        ["小倉トーストラングドシャ 10片", "¥1,240", "看包裝"]
+        { id: "gift-5", cells: ["ゆかり（坂角蝦仙貝）黃金罐10片", "¥918", "常溫60天"] },
+        { id: "gift-6", cells: ["青柳ういろう ひとくち 5個", "¥518", "20天"] },
+        { id: "gift-7", cells: ["赤福餅 8個", "¥900", "3天（10/25買）"] },
+        { id: "gift-8", cells: ["ぴよりん", "—", "當天吃"] },
+        { id: "gift-9", cells: ["小倉トーストラングドシャ 10片", "¥1,240", "看包裝"] }
       ],
       notes: [],
       source: {
@@ -947,52 +1006,52 @@ window.TRIP = {
     {
       group: "證件與錢",
       items: [
-        "護照（效期 6 個月以上）",
-        "機票／電子登機證",
-        "日幣現金",
-        "信用卡／行動支付",
-        "住宿訂房確認（名古屋、高山）"
+        { id: "pack-1", text: "護照（效期 6 個月以上）" },
+        { id: "pack-2", text: "機票／電子登機證" },
+        { id: "pack-3", text: "日幣現金" },
+        { id: "pack-4", text: "信用卡／行動支付" },
+        { id: "pack-5", text: "住宿訂房確認（名古屋、高山）" }
       ]
     },
     {
       group: "網路與電子",
       items: [
-        "網卡／eSIM",
-        "手機充電器、充電線",
-        "行動電源（隨身行李）",
-        "轉接頭（三孔插頭才需要）"
+        { id: "pack-6", text: "網卡／eSIM" },
+        { id: "pack-7", text: "手機充電器、充電線" },
+        { id: "pack-8", text: "行動電源（隨身行李）" },
+        { id: "pack-9", text: "轉接頭（三孔插頭才需要）" }
       ]
     },
     {
       group: "衣物與鞋",
       items: [
-        "保暖外套（上高地、新穗高早晚很冷）",
-        "發熱衣、圍巾／手套（可選）",
-        "雨具（輕便雨衣或折傘）",
-        "好走的鞋（防滑、走一整天）",
-        "換洗衣物"
+        { id: "pack-10", text: "保暖外套（上高地、新穗高早晚很冷）" },
+        { id: "pack-11", text: "發熱衣、圍巾／手套（可選）" },
+        { id: "pack-12", text: "雨具（輕便雨衣或折傘）" },
+        { id: "pack-13", text: "好走的鞋（防滑、走一整天）" },
+        { id: "pack-14", text: "換洗衣物" }
       ]
     },
     {
       group: "藥品與盥洗",
       items: [
-        "個人常備藥（感冒、腸胃、止痛）",
-        "盥洗用品",
-        "護唇膏、護手霜（山區乾冷）"
+        { id: "pack-15", text: "個人常備藥（感冒、腸胃、止痛）" },
+        { id: "pack-16", text: "盥洗用品" },
+        { id: "pack-17", text: "護唇膏、護手霜（山區乾冷）" }
       ]
     },
     {
       group: "其他",
       items: [
-        "小背包（上高地一日）",
-        "環保袋（裝伴手禮）",
-        "水壺／小零食"
+        { id: "pack-18", text: "小背包（上高地一日）" },
+        { id: "pack-19", text: "環保袋（裝伴手禮）" },
+        { id: "pack-20", text: "水壺／小零食" }
       ]
     }
   ],
-  checklist: [
-    "虎航 IT268 去程 2027 年起飛時間（訂票時看官網）",
-    "2027 年上高地巴士時刻表、新穗高纜車秋季營業時間",
-    "高山住宿：Chisun Grand Takayama 家庭房訂房（免費取消到10/20前）"
+checklist: [
+    { id: "check-1", text: "虎航 IT268 去程 2027 年起飛時間（訂票時看官網）" },
+    { id: "check-2", text: "2027 年上高地巴士時刻表、新穗高纜車秋季營業時間" },
+    { id: "check-3", text: "高山住宿：Chisun Grand Takayama 家庭房訂房（免費取消到10/20前）" }
   ]
 };
